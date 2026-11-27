@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Leorne · Protótipo do novo site</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Protótipo do novo site da Casa Leorne, veículos sem carta em Viseu. Preparado pela Impact Force.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* VOICE: concessionário de bairro, centenário e próximo; site comercial que pede uma ação em cada ecrã.
+   IDEA: a montra da loja em Viseu: carros em stock à frente, oficina e serviços logo atrás, o Leo a receber o cliente.
+   PICTURE: hero amarelo com o Leo e um carro em destaque; cartões de modelo com ilustração e botões claros.
+   COLOUR and TYPE: amarelo Leorne #FFBE00, grafite #2C2E36, laranja de ação #E88A05, branco; Source Sans 3 + assinatura manuscrita no logótipo.
+   LAYOUT: barra de topo amarela, cabeçalho fixo, vistas por âncora (Início, Novos, Modelo, Usados, Serviços, Sobre, Contactos), rodapé completo. */
+:root{color-scheme:light;--y:#FFBE00;--y2:#FFE6A0;--g:#2C2E36;--o:#E88A05;--o2:#c97200;--ink:#1b1c21;--soft:#5d606a;--line:#e6e6e3;--bg:#ffffff;--alt:#f6f5f2;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:900}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .9em}
+.proto{background:#05264A;color:#dfe8f2;font-size:13.5px;text-align:center;padding:6px 12px}
+.proto b{color:#00C7A5}
+.top{background:var(--y);font-size:15px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;padding-block:7px}
+.top span,.top a{white-space:nowrap;text-decoration:none;font-weight:600}
+.top .l{display:flex;flex-wrap:wrap;gap:4px 18px}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.logo{display:inline-flex;flex-direction:column;background:var(--y);color:#111;font-family:"Caveat Brush","Comic Sans MS","Segoe Print",cursive;line-height:.9;padding:.16em .42em .2em .28em;text-decoration:none;font-size:26px;flex:none}
+.logo span:last-child{padding-left:1.35em}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--g)}
+nav.main a.on,nav.main a:hover{color:var(--o2);background:#fff6df}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:var(--alt);font-size:22px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;font:700 16px/1 "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b1{background:var(--o);color:#fff}.b1:hover{background:var(--o2)}
+.b2{background:var(--y);color:#111}
+.b3{background:#fff;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+.bw{background:var(--wa);color:#0b2b16}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+.band{padding:clamp(36px,5vw,72px) 0}
+.alt{background:var(--alt)}
+/* hero */
+.hero{background:var(--y);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hero p.lead{font-size:20px;max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero .ticks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-weight:600;font-size:15.5px}
+.hero .ticks span::before{content:"✓ ";color:var(--g)}
+.stage{position:relative;aspect-ratio:5/4}
+.stage .road{position:absolute;left:-10%;right:-10%;bottom:6%;height:26%;background:#2C2E36;border-radius:50% 50% 0 0/30% 30% 0 0}
+.stage .road::after{content:"";position:absolute;left:10%;right:10%;top:46%;border-top:5px dashed rgba(255,255,255,.55)}
+.stage .car{position:absolute;left:0;bottom:14%;width:64%}
+.stage .leo{position:absolute;right:-2%;bottom:16%;width:36%}
+.stage .bubble{position:absolute;right:4%;top:30%}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.12);max-width:240px;font-size:16px}
+.instock{position:absolute;left:44%;top:6%;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 20px rgba(0,0,0,.12);font-size:15px}
+.instock b{display:block;font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--y);color:#111;white-space:nowrap}
+.tag.g{background:#dff6e6;color:#155c2c}.tag.r{background:#ffe1d6;color:#8a2a0a}.tag.d{background:var(--g);color:#fff}
+/* grelhas */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:linear-gradient(180deg,#f3f2ee,#e7e5df);aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.card .pic svg{width:82%}
+.card .pic img,.gallery .main img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pic.photo{background:#fff}
+.card .pic img[src$=".png"],.gallery .main img[src$=".png"]{object-fit:contain;padding:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.thumbs button{flex:none;width:84px;height:60px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#eee}
+.thumbs button.on{border-color:var(--o)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-frame{position:absolute;left:0;bottom:12%;width:66%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(-2deg);background:#ddd}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.credit{font-size:12.5px;color:var(--soft)}
+.card .pic .tag{position:absolute;left:12px;top:12px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .brand{font-size:14px;color:var(--soft);font-weight:600}
+.card h3{margin:0}
+.card .price{font-size:19px;font-weight:700}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card .row .btn{flex:1 1 auto;min-height:44px;font-size:15px;padding:0 14px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chip{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:600 15px/1 "Source Sans 3",sans-serif;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.services .s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.services svg{width:46px;height:46px}
+.services a{margin-top:auto;font-weight:700;color:var(--o2);text-decoration:none}
+.brandband{background:var(--g);color:#fff;padding:22px 0}
+.brandband .wrap{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;justify-content:space-between}
+.brandband .lbl{font-size:14px;font-weight:600;color:#c9cbd1;max-width:9em;line-height:1.25}
+.brands{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;flex:1;justify-content:flex-end}
+.brands a{display:flex;align-items:center;justify-content:center;gap:8px;height:68px;min-width:150px;padding:10px 20px;border-radius:12px;background:rgba(255,255,255,.06);text-decoration:none;color:#fff;transition:background .2s}
+.brands a:hover{background:rgba(255,255,255,.14)}
+.brands img{height:40px;width:auto;display:block}
+.brands .mc{overflow:hidden}
+.brands .mc img{height:96px;margin:-24px -30px}
+.brands .wm{font:900 26px/1 "Source Sans 3",sans-serif;letter-spacing:.08em}
+.brands .wm small{display:block;font:600 11.5px/1.2 "Source Sans 3",sans-serif;letter-spacing:.06em;color:#9fe6d8;margin-top:3px}
+.brands .pro small{font:700 12px/1 "Source Sans 3",sans-serif;letter-spacing:.12em;color:#c9cbd1;border-left:1px solid #6b6e78;padding-left:8px}
+.brandlogo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.brandlogo img{height:58px;width:auto;display:block}
+.seal{height:64px;width:auto;vertical-align:middle}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:center}
+.trust b{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1}
+/* modelo */
+.crumbs{font-size:14.5px;color:var(--soft);margin:18px 0}
+.crumbs a{color:var(--soft)}
+.model{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px;align-items:start}
+.gallery .main{background:#fff;border:1px solid var(--line);border-radius:18px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.gallery .main svg{width:84%}
+.colors{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.colors button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;background-size:cover;background-position:center}
+.colors button.on{box-shadow:0 0 0 3px var(--g)}
+.sticky{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:42%;color:var(--soft);font-weight:600}
+/* formulários */
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1.5px solid #cfd0cc;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
+.consent input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.calc-out{background:var(--g);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.calc-out b{font-size:clamp(40px,5vw,56px);line-height:1;font-weight:900;color:var(--y);white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.calc-out .note{color:#c9cbd1}
+/* sobre */
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
+.timeline div{border-top:4px solid var(--y);padding-top:12px}
+.timeline b{font-size:28px;font-weight:900;display:block}
+/* rodapé */
+footer{background:var(--g);color:#e9e9ec;padding:48px 0 26px;font-size:15.5px}
+footer .grid{grid-template-columns:1.3fr 1fr 1fr 1fr}
+footer h4{margin:0 0 10px;font-size:16px;color:#fff}
+footer a{color:#e9e9ec;text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:var(--y)}
+.legal{border-top:1px solid #454752;margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:#b9bbc2}
+.legal a{display:inline;color:#00C7A5}
+/* flutuantes */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--wa);color:#0b2b16;border-radius:99px;padding:5px 18px 5px 6px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.wa-float .leo{width:46px;background:#fff;border-radius:50%;padding:3px}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:31;max-width:420px;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:18px;font-size:15px;display:none}
+.cookie.on{display:block}
+.cookie .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cookie .btn{min-height:44px;font-size:15px}
+dialog{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,21,26,.55)}
+.dlg{padding:24px}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.x{width:44px;height:44px;border:0;border-radius:10px;background:var(--alt);font-size:20px;cursor:pointer;flex:none}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-140%);z-index:50;background:var(--g);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);transition:transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast .leo{width:42px}
+.leo{display:block;overflow:visible}
+.empty{padding:30px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
+@media(max-width:960px){nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(4vw,16px) 16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}.burger{display:block}header .cta{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .grid{grid-template-columns:1fr 1fr}.model{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.trust,.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.brands{justify-content:center}.brands a{min-width:0;flex:1 1 40%}.brandband .lbl{max-width:none;text-align:center;width:100%}.brandlogo img{height:46px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.g2,.g3,.g4,.two{grid-template-columns:minmax(0,1fr)}footer .grid{grid-template-columns:minmax(0,1fr)}.top .hide-s{display:none}.wa-float span{display:none}.wa-float{padding:5px}.cookie{left:8px;right:8px;max-width:none;bottom:84px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="leo-body">
+   <ellipse cx="100" cy="180" rx="72" ry="8" fill="#000" opacity=".16"/>
+   <path d="M100 40 C102 30 106 22 113 16" fill="none" stroke="#2C2E36" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="M112 17 C108 5 126 -1 138 4 C135 17 122 23 112 17 Z" fill="#00C7A5"/>
+   <path d="M115 15 Q125 9 133 6" fill="none" stroke="#05264A" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+   <rect x="34" y="138" width="30" height="38" rx="11" fill="#2C2E36"/>
+   <rect x="136" y="138" width="30" height="38" rx="11" fill="#2C2E36"/>
+   <path d="M30 152 Q20 152 20 140 L23 100 Q27 58 60 45 Q100 31 140 45 Q173 58 177 100 L180 140 Q180 152 170 152 Z" fill="#FFBE00" stroke="#2C2E36" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M31.5 150.5 Q22 150 22 140 L22.6 125.5 Q100 141 177.4 125.5 L178 140 Q178 150 168.5 150.5 Z" fill="#E9A800"/>
+   <path d="M50 64 Q62 52 84 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+   <path d="M50 92 Q56 61 100 57 Q144 61 150 92 Q100 101 50 92 Z" fill="#2C2E36"/>
+   <path d="M63 85 Q69 69 90 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+   <ellipse cx="50" cy="130" rx="8" ry="4.5" fill="#E88A05" opacity=".55"/>
+   <ellipse cx="150" cy="130" rx="8" ry="4.5" fill="#E88A05" opacity=".55"/>
+   <path d="M86 127 Q100 139 114 127" fill="none" stroke="#2C2E36" stroke-width="3.6" stroke-linecap="round"/>
+   <path d="M103 136 L95 147 H101 L97 156 L107 144 H101 Z" fill="#00C7A5" stroke="#05264A" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+  <g id="leo-arms">
+   <ellipse cx="14" cy="96" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5"/>
+   <ellipse cx="186" cy="96" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5"/>
+  </g>
+  <g id="leo-wave">
+   <ellipse cx="14" cy="96" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5"/>
+   <path d="M174 92 L190 66" stroke="#2C2E36" stroke-width="3.5" stroke-linecap="round"/>
+   <ellipse cx="193" cy="58" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5" transform="rotate(-30 193 58)"/>
+   <path d="M206 44 q6 -4 8 -10 M210 56 q7 0 11 -4" fill="none" stroke="#00C7A5" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="leo-eyes">
+   <circle cx="70" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <circle cx="130" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <circle cx="73" cy="112" r="7.5" fill="#15161a"/><circle cx="133" cy="112" r="7.5" fill="#15161a"/>
+   <circle cx="76" cy="108.5" r="2.6" fill="#fff"/><circle cx="136" cy="108.5" r="2.6" fill="#fff"/>
+  </g>
+  <g id="leo-wink">
+   <circle cx="70" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <circle cx="73" cy="112" r="7.5" fill="#15161a"/><circle cx="76" cy="108.5" r="2.6" fill="#fff"/>
+   <circle cx="130" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <path d="M120 113 Q130 104 140 113" fill="none" stroke="#2C2E36" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <g id="leo-happy">
+   <circle cx="70" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <circle cx="130" cy="110" r="15" fill="#fff" stroke="#2C2E36" stroke-width="3"/>
+   <path d="M60 113 Q70 103 80 113 M120 113 Q130 103 140 113" fill="none" stroke="#2C2E36" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <g id="leo-plug">
+   <ellipse cx="14" cy="96" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5"/>
+   <path d="M186 100 C206 118 214 150 196 170 C186 181 170 176 160 184" fill="none" stroke="#2C2E36" stroke-width="4" stroke-linecap="round"/>
+   <ellipse cx="186" cy="96" rx="11" ry="8" fill="#FFBE00" stroke="#2C2E36" stroke-width="2.5"/>
+   <rect x="190" y="104" width="16" height="20" rx="4" fill="#00C7A5" stroke="#05264A" stroke-width="1.5" transform="rotate(-25 198 114)"/>
+  </g>
+ 
+<g id="ic-wrench"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 13-12l-6 6-5-1-1-5z" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-euro"><circle cx="24" cy="24" r="18" fill="none" stroke="#E88A05" stroke-width="2.4"/><path d="M30 16a9 9 0 1 0 0 16M14 22h12M14 27h12" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round"/></g>
+<g id="ic-swap"><path d="M8 18h28l-6-6M40 30H12l6 6" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-tow"><path d="M4 32V22h12l4-8h8v18M28 26h10l6 6M28 14l12-8M40 6v8M16 34h14" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/><circle cx="34" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/></g>
+</defs></svg>
+
+<div class="proto">Protótipo de demonstração preparado pela <b>Impact Force</b>. Não é o site oficial da Casa Leorne; preços, fichas e anúncios são ilustrativos. Fotografias do site atual da Casa Leorne.</div>
+
+<div class="top"><div class="wrap">
+ <div class="l"><span>☎ 232 423 370</span><span class="hide-s">Oficina 966 879 839</span><span class="hide-s">Seg–Sex 08h30–12h30 · 14h00–18h00</span></div>
+ <div class="l"><a href="https://wa.me/351964408729">WhatsApp 964 408 729</a><a class="hide-s" href="https://www.facebook.com/casaleorneoficial">Facebook</a><a class="hide-s" href="https://www.instagram.com/casaleorne">Instagram</a></div>
+</div></div>
+
+<header><div class="wrap" style="position:relative">
+ <a class="brandlogo" href="#inicio" aria-label="Casa Leorne, início"><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1"><span class="logo" hidden><span>Casa</span><span>Leorne</span></span></a>
+ <nav class="main" id="nav" aria-label="Menu principal">
+  <a href="#inicio">Início</a><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#servicos">Oficina e serviços</a><a href="#financiamento">Financiamento</a><a href="#sobre">Sobre nós</a><a href="#contactos">Contactos</a>
+ </nav>
+ <button class="btn b1 cta" type="button" data-td="">Agendar test drive</button>
+ <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+
+<main>
+<!-- INICIO -->
+<section class="view" id="v-inicio" aria-label="Início">
+ <div class="hero"><div class="wrap">
+  <div>
+   <div style="display:flex;align-items:center;gap:12px"><img class="seal" src="assets/casaleorne/logos/100anos.png" alt="Selo 100 anos Casa Leorne" data-hide="1"><span class="tag d">Há mais de 100 anos em Viseu</span></div>
+   <h1 style="margin-top:14px">Liberdade para se deslocar, sem precisar de carta</h1>
+   <p class="lead">Concessionário oficial Ligier, Microcar e Guewer. Novos, usados, oficina própria, retoma e financiamento num só lugar.</p>
+   <div class="ctas"><a class="btn b1" href="#novos">Ver modelos</a><button class="btn b3" type="button" data-td="">Agendar test drive</button><a class="btn bw" href="https://wa.me/351964408729?text=Ol%C3%A1%20Casa%20Leorne!">WhatsApp</a></div>
+   <div class="ticks"><span>Test drive sem compromisso</span><span>Avaliamos a sua retoma</span><span>Oficina desde 1995</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="road"></div>
+   <div class="photo-frame"><img src="assets/casaleorne/carousel/mgo_plus_branco.webp" alt="Microcar M.Go Plus branco no showroom da Casa Leorne" data-c="#f2efe6" data-k="Citadino"></div>
+   <svg class="leo" viewBox="-6 -4 232 196"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-wave"/></svg>
+   <div class="instock"><span class="tag g">Em stock</span><b>Microcar M.Go Plus</b>Pronto a entregar</div>
+   <div class="bubble">Olá! Posso ajudar a escolher?</div>
+  </div>
+ </div></div>
+
+ <div class="brandband"><div class="wrap">
+  <span class="lbl">Concessionário oficial no distrito de Viseu</span>
+  <nav class="brands" aria-label="Marcas representadas">
+   <a href="#novos" data-brand="Ligier" aria-label="Ver modelos Ligier"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"></a>
+   <a href="#novos" data-brand="Microcar" class="mc" aria-label="Ver modelos Microcar"><img src="assets/marcas/microcar.png" alt="Microcar" data-alt="MICROCAR"></a>
+   <a href="#novos" data-brand="Guewer" aria-label="Ver modelos Guewer"><span class="wm">GUEWER<small>100% elétricos</small></span></a>
+   <a href="#novos" data-brand="Ligier Profissional" class="pro" aria-label="Ver modelos Ligier Profissional"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"><small>PROFISSIONAL</small></a>
+  </nav>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>Em destaque e em stock</h2><p class="note" style="margin:0">Modelos prontos a entregar esta semana.</p></div><a class="btn b3" href="#novos">Ver todos os novos</a></div>
+  <div class="grid g3" style="margin-top:20px" id="featured"></div>
+ </div></div>
+
+ <div class="band alt"><div class="wrap">
+  <h2>Tudo o que o seu veículo precisa</h2>
+  <div class="grid g4 services" style="margin-top:18px">
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-wrench"/></svg><h3>Oficina</h3><p>Revisões e reparações para Ligier, Microcar e Guewer, com viatura de substituição.</p><a href="#servicos">Marcar revisão →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-swap"/></svg><h3>Retoma</h3><p>Diga-nos qual é o seu veículo atual e recebemos uma proposta de valor.</p><a href="#servicos">Avaliar a minha retoma →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-euro"/></svg><h3>Financiamento</h3><p>Simule a prestação e peça pré-aprovação. Intermediário de crédito registado.</p><a href="#financiamento">Simular prestação →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-tow"/></svg><h3>Reboque</h3><p>Ficou parado? Tratamos da recolha e da entrega do seu veículo.</p><a href="#contactos">Pedir reboque →</a></div>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap trust">
+  <div><b>100+</b>anos de história</div><div><b>3</b>marcas oficiais</div><div><b>1995</b>oficina especializada</div><div><b>24 h</b>resposta a pedidos</div>
+ </div></div>
+</section>
+
+<!-- NOVOS -->
+<section class="view" id="v-novos" aria-label="Novos">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Veículos novos sem carta</h1>
+  <p>Escolha a marca ou o tipo. Todos os modelos podem ser experimentados em Viseu.</p>
+  <div class="filters" id="fBrand" role="group" aria-label="Filtrar por marca"></div>
+  <div class="filters" id="fType" role="group" aria-label="Filtrar por tipo" style="margin-top:-12px"></div>
+  <div class="grid g3" id="newGrid"></div>
+ </div></div>
+</section>
+
+<!-- MODELO -->
+<section class="view" id="v-modelo" aria-label="Modelo">
+ <div class="wrap">
+  <div class="crumbs"><a href="#inicio">Início</a> › <a href="#novos">Novos</a> › <span id="mCrumb"></span></div>
+  <div class="model" style="padding-bottom:60px">
+   <div class="gallery">
+    <div class="main" id="mPic"></div>
+    <div class="thumbs" id="mThumbs" role="group" aria-label="Fotografias"></div>
+    <p class="credit">Fotografias: Casa Leorne e marcas representadas.</p>
+    <div class="colors" id="mColors" role="group" aria-label="Escolher cor"></div>
+    <p class="note" id="mColorName"></p>
+    <h2 style="margin-top:24px">Ficha técnica</h2>
+    <table id="mSpecs"></table>
+    <p class="note" style="margin-top:10px">Dados técnicos a carregar a partir da informação oficial de cada marca.</p>
+   </div>
+   <aside class="sticky">
+    <div class="brand" id="mBrand" style="color:var(--soft);font-weight:600"></div>
+    <h1 id="mName" style="font-size:clamp(30px,3.4vw,40px)"></h1>
+    <div id="mTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <p id="mDesc"></p>
+    <div style="font-size:24px;font-weight:900;margin:6px 0 2px" id="mPrice"></div>
+    <p class="note">Ou desde <span id="mMonthly"></span>/mês com financiamento (simulação).</p>
+    <div style="display:grid;gap:10px;margin-top:14px">
+     <button class="btn b1" type="button" id="mTd">Agendar test drive</button>
+     <button class="btn b2" type="button" id="mQuote">Pedir orçamento</button>
+     <a class="btn bw" id="mWa" href="#">Perguntar no WhatsApp</a>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- USADOS -->
+<section class="view" id="v-usados" aria-label="Seminovos e usados">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Seminovos e usados</h1>
+  <p>Veículos verificados na nossa oficina, com garantia. Stock atualizado pela equipa.</p>
+  <div class="two box" style="margin:10px 0 22px">
+   <label>Marca<select id="uBrand"><option value="">Todas</option></select></label>
+   <label>Preço máximo<select id="uMax"><option value="">Qualquer</option><option>6000</option><option>9000</option><option>12000</option></select></label>
+  </div>
+  <div class="grid g3" id="usedGrid"></div>
+  <p class="note" style="margin-top:14px">O JDM Simpa é o anúncio real do site atual; os restantes são exemplos para o protótipo.</p>
+ </div></div>
+</section>
+
+<!-- SERVICOS -->
+<section class="view" id="v-servicos" aria-label="Oficina e serviços">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Oficina e serviços</h1>
+  <p>Especialistas em veículos sem carta desde 1995. Recolha e entrega da viatura e viatura de substituição.</p>
+  <div class="grid g2" style="margin-top:18px;align-items:start">
+   <div class="box"><h2 style="font-size:26px">Marcar revisão ou reparação</h2>
+    <form data-form="Marcação de oficina">
+     <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+     <div class="two"><label>Veículo<input name="veiculo" placeholder="Ex.: Ligier JS50 de 2019"></label><label>Matrícula<input name="mat"></label></div>
+     <div class="two"><label>Serviço<select name="serv"><option>Revisão</option><option>Reparação</option><option>Diagnóstico</option><option>Pneus</option><option>Reboque</option></select></label><label>Data preferida<input type="date" name="data"></label></div>
+     <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido, nos termos da política de privacidade.</label>
+     <button class="btn b1" type="submit">Pedir marcação</button>
+    </form>
+   </div>
+   <div class="box"><h2 style="font-size:26px">Avaliar a minha retoma</h2>
+    <form data-form="Avaliação de retoma">
+     <div class="two"><label>Marca e modelo<input name="mm" required></label><label>Ano<input name="ano" inputmode="numeric"></label></div>
+     <div class="two"><label>Quilómetros<input name="km" inputmode="numeric"></label><label>Estado<select name="est"><option>Muito bom</option><option>Bom</option><option>Precisa de reparação</option></select></label></div>
+     <label>Fotografias<input type="file" accept="image/*" multiple></label>
+     <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel"></label></div>
+     <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido.</label>
+     <button class="btn b1" type="submit">Pedir avaliação</button>
+    </form>
+   </div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+   <div class="box"><h3>Garantia e direitos</h3><p class="note" style="margin:0">Informação clara sobre garantias e deveres e direitos dos consumidores.</p></div>
+   <div class="box"><h3>Recolha e entrega</h3><p class="note" style="margin:0">Vamos buscar e levar a viatura, dentro da zona de Viseu.</p></div>
+   <div class="box"><h3>Peças e acessórios</h3><p class="note" style="margin:0">Peças originais das três marcas. Peça cotação pelo WhatsApp.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- FINANCIAMENTO -->
+<section class="view" id="v-financiamento" aria-label="Financiamento">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Simule a sua prestação</h1>
+  <p>Ajuste os valores e peça a pré-aprovação. Resposta em 24 horas úteis.</p>
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+   <div class="box"><form id="calc" onsubmit="return false">
+    <label>Preço do veículo (€)<input id="cP" type="number" min="1000" step="100" value="14000"></label>
+    <label>Entrada (€)<input id="cE" type="number" min="0" step="100" value="3000"></label>
+    <label>Prazo<select id="cN"><option value="24">24 meses</option><option value="36">36 meses</option><option value="48">48 meses</option><option value="60" selected>60 meses</option><option value="72">72 meses</option></select></label>
+    <label>TAN de exemplo (%)<input id="cT" type="number" min="0" step="0.1" value="8.9"></label>
+   </form></div>
+   <div class="calc-out" aria-live="polite">
+    <span>Prestação mensal estimada</span>
+    <b id="cOut">—</b>
+    <span id="cSum"></span>
+    <button class="btn b2" type="button" id="cAsk" style="margin-top:14px;align-self:flex-start">Pedir pré-aprovação</button>
+    <p class="note" style="margin-top:10px">Simulação ilustrativa, sem valor de proposta. TAN, TAEG e condições finais dependem da instituição de crédito. Casa Leorne Lda, intermediário de crédito a título acessório registado no Banco de Portugal com o n.º 0002010.</p>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- SOBRE -->
+<section class="view" id="v-sobre" aria-label="Sobre nós">
+ <div class="hero"><div class="wrap">
+  <div><span class="tag d">Desde há mais de um século</span><h1 style="margin-top:14px">Uma casa de Viseu, com quem conhece o seu veículo há gerações</h1><p class="lead">A Casa Leorne dedica-se ao comércio, assistência técnica e manutenção de veículos sem carta, e é concessionária Ligier, Microcar e Guewer para o distrito de Viseu.</p></div>
+  <div class="stage" aria-hidden="true"><div class="road"></div><svg class="leo" viewBox="-6 -4 232 196" style="right:30%;width:44%"><use href="#leo-body"/><use href="#leo-happy"/><use href="#leo-arms"/></svg><div class="bubble" style="right:6%;top:18%">Somos de cá!</div></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>A nossa história</h2>
+  <div class="timeline">
+   <div><b>Início</b>Fundação da casa em Viseu, há mais de 100 anos.</div>
+   <div><b>1995</b>Abre a oficina especializada em veículos sem carta.</div>
+   <div><b>Hoje</b>Concessionário Ligier, Microcar e Guewer no distrito.</div>
+   <div><b>Amanhã</b>Mais elétricos e um atendimento também online.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Datas e fotografias da equipa a completar com a Casa Leorne.</p>
+ </div></div>
+</section>
+
+<!-- CONTACTOS -->
+<section class="view" id="v-contactos" aria-label="Contactos">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(32px,4vw,46px)">Fale connosco</h1>
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+   <div class="box"><form data-form="Contacto">
+    <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+    <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+    <label>Assunto<select name="assunto"><option>Comprar um veículo novo</option><option>Usados</option><option>Oficina</option><option>Peças</option><option>Reboque</option><option>Outro</option></select></label>
+    <label>Mensagem<textarea name="msg"></textarea></label>
+    <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido.</label>
+    <button class="btn b1" type="submit">Enviar mensagem</button>
+   </form></div>
+   <div class="grid" style="gap:14px">
+    <div class="box"><h3>Loja e oficina</h3><p style="margin:0">Rua José Branquinho, 185<br>3510-003 Viseu</p><p class="note" style="margin:6px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=40.66122,-7.91900">Abrir no Google Maps</a></p></div>
+    <div class="box"><h3>Telefones</h3><p style="margin:0">Sede 232 423 370<br>Escritório e WhatsApp 964 408 729<br>Oficina 966 879 839<br>geral@casaleorne.com</p></div>
+    <div class="box"><h3>Horário</h3><p style="margin:0">Segunda a sexta: 08h30–12h30 e 14h00–18h00<br>Sábado e domingo: encerrado</p></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="grid">
+  <div><a class="brandlogo" href="#inicio"><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1" style="height:70px"><span class="logo" hidden style="font-size:30px"><span>Casa</span><span>Leorne</span></span></a><p style="margin-top:14px">Veículos sem carta em Viseu há mais de 100 anos. Ligier, Microcar e Guewer.</p></div>
+  <div><h4>Veículos</h4><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#financiamento">Financiamento</a><a href="#servicos">Retoma</a></div>
+  <div><h4>Serviços</h4><a href="#servicos">Oficina</a><a href="#servicos">Peças e acessórios</a><a href="#contactos">Reboque</a><a href="#sobre">Sobre nós</a></div>
+  <div><h4>Contactos</h4><a href="https://wa.me/351964408729">WhatsApp 964 408 729</a><a href="#contactos">232 423 370</a><a href="https://www.instagram.com/casaleorne">Instagram</a><a href="https://www.facebook.com/casaleorneoficial">Facebook</a></div>
+ </div>
+ <div class="legal"><span>© 2026 Casa Leorne Lda · Viseu · Política de privacidade · Livro de reclamações</span><span>Logótipo Microcar: Wikimedia Commons, CC BY-SA 4.0 · By <a href="https://zazzouneto.github.io/impact-force-site/">Impact Force</a> · Evolução tecnológica para o seu negócio</span></div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/351964408729?text=Ol%C3%A1%20Casa%20Leorne!" aria-label="Falar no WhatsApp"><svg class="leo" viewBox="-6 -4 232 196" aria-hidden="true"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-arms"/></svg><span>Fale com o Leo</span></a>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies">
+ <b>Usamos cookies</b>
+ <p style="margin:6px 0 0">Os essenciais fazem o site funcionar. Com a sua autorização, usamos também cookies de estatística para melhorar o site.</p>
+ <div class="row"><button class="btn b1" type="button" data-ck="1">Aceitar todos</button><button class="btn b3" type="button" data-ck="0">Só essenciais</button></div>
+</div>
+
+<dialog id="dlg"><div class="dlg">
+ <div class="dlg-head"><h2 id="dlgTitle" style="font-size:26px;margin:0">Agendar test drive</h2><button class="x" type="button" id="dlgX" aria-label="Fechar">✕</button></div>
+ <form data-form="Test drive" id="dlgForm">
+  <label>Modelo<select name="modelo" id="dlgModel"></select></label>
+  <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+  <div class="two"><label>Data preferida<input type="date" name="data"></label><label>Período<select name="per"><option>Manhã</option><option>Tarde</option></select></label></div>
+  <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido.</label>
+  <button class="btn b1" type="submit">Confirmar pedido</button>
+ </form>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="leo" viewBox="-6 -4 232 196" aria-hidden="true"><use href="#leo-body"/><use href="#leo-wink"/><use href="#leo-arms"/></svg><span id="toastMsg"></span></div>
+
+<script>
+{
+const models=[
+ {id:'mgo-plus',brand:'Microcar',name:'M.Go Plus',type:'Citadino',stock:true,colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Cinza Mineral','#7d8086','assets/casaleorne/cores/cinza_mineral.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/carousel/mgo_plus_branco.webp', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-1.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-2.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-3.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-4.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-5.jpg', 'assets/casaleorne/microcar/M.Go_Plus/banco-plus.webp', 'assets/casaleorne/microcar/M.Go_Plus/jante-plus.webp'],desc:'Ricamente equipado: vidros elétricos, luzes LED diurnas, fecho centralizado e bancos em couro ecológico.'},
+ {id:'mgo-x',brand:'Microcar',name:'M.Go X',type:'Citadino',stock:true,colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Cinza Mineral','#7d8086','assets/casaleorne/cores/cinza_mineral.png']],photos:['assets/casaleorne/carousel/mgo_x.webp', 'assets/casaleorne/microcar/M.Go_X/m.go-x-1.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-2.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-3.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-4.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-5.jpg', 'assets/casaleorne/microcar/M.Go_X/banco-x.webp', 'assets/casaleorne/microcar/M.Go_X/jante-x.webp'],desc:'O M.Go com visual mais desportivo, para quem quer dar nas vistas na cidade.'},
+ {id:'mcross-x',brand:'Microcar',name:'M.Cross X',type:'SUV',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/M.Cross_X/m.cross-x-1.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-2.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-3.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-4.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-5.jpg'],desc:'Estilo aventureiro com proteções e altura ao solo de SUV.'},
+ {id:'mcross',brand:'Microcar',name:'M.Cross Inicial',type:'SUV',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-1.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-2.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-3.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-4.jpg'],desc:'A porta de entrada na gama M.Cross, com o mesmo estilo SUV.'},
+ {id:'movte',brand:'Microcar',name:'Movte',type:'Citadino',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/Movte/frente.webp', 'assets/casaleorne/microcar/Movte/lateral.webp', 'assets/casaleorne/microcar/Movte/traseira.webp'],desc:'A nova geração Microcar, pensada para a cidade.'},
+ {id:'js50-club',brand:'Ligier',name:'JS50 Club',type:'Citadino',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Club/js50-club-1.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-2.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-3.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-4.jpg'],desc:'O clássico da Ligier: compacto, prático e fácil de conduzir.'},
+ {id:'js50-young',brand:'Ligier',name:'JS50 Sport Young',type:'Citadino',colors:[['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-1.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-2.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-3.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-4.jpg'],desc:'Versão jovem e desportiva do JS50.'},
+ {id:'js50-ultimate',brand:'Ligier',name:'JS50 Sport Ultimate',type:'Citadino',colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-1.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-2.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-3.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-4.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-5.jpg'],desc:'O JS50 mais completo, com acabamentos desportivos.'},
+ {id:'js60-chic',brand:'Ligier',name:'JS60 SUV Chic',type:'SUV',colors:[['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-1.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-2.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-3.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-4.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-5.jpg'],desc:'O SUV sem carta da Ligier, com estilo urbano e elegante.'},
+ {id:'js60-ultimate',brand:'Ligier',name:'JS60 Sport Ultimate',type:'SUV',colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-1.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-2.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-3.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-4.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-5.jpg'],desc:'O JS60 na versão mais equipada e desportiva.'},
+ {id:'pulse-3',brand:'Ligier Profissional',name:'Pulse 3',type:'Profissional',colors:[['Branco','#f4f2ec']],photos:['assets/casaleorne/ligier_profissional/Pulse_3/frente-pulse-3.png', 'assets/casaleorne/ligier_profissional/Pulse_3/lado-pulse-3.png', 'assets/casaleorne/ligier_profissional/Pulse_3/traseira-pulse-3.png'],desc:'Utilitário compacto para o trabalho diário na cidade.'},
+ {id:'pulse-4',brand:'Ligier Profissional',name:'Pulse 4',type:'Profissional',colors:[['Branco','#f4f2ec']],photos:['assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-completo.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-lado.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-lado2.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-sinalizacao.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-tras.png'],desc:'Mais espaço de carga para profissionais.'},
+ {id:'zw-tt',brand:'Guewer',name:'ZW-TT',type:'Elétrico',colors:[['Branco','#f4f2ec'],['Azul','#2f6fb3']],photos:['assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-1.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-2.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-3.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-4.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-5.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-6.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-7.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-8.png'],desc:'100% elétrico: zero emissões e carregamento em casa.'},
+ {id:'zw-zgl',brand:'Guewer',name:'ZW-ZGL',type:'Elétrico',colors:[['Branco','#f4f2ec'],['Verde','#4f6b4a']],photos:['assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-1.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-2.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-3.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-4.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-5.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-6.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-7.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-8.png'],desc:'Elétrico Guewer com mais espaço para o dia a dia.'}
+];
+const used=[
+ {n:'JDM Simpa Titane',b:'JDM',y:'09/2003',km:'—',p:null,st:'Disponível',ph:'assets/casaleorne/usados/jdm_titane/20210928_111330.webp'},
+ {n:'Ligier JS50 Club',b:'Ligier',y:'2019',km:'18 400 km',p:8900,st:'Disponível'},
+ {n:'Microcar M.Go Highland X',b:'Microcar',y:'2018',km:'24 100 km',p:7500,st:'Reservado'},
+ {n:'Aixam City',b:'Aixam',y:'2016',km:'31 000 km',p:5900,st:'Disponível'},
+ {n:'Ligier JS60',b:'Ligier',y:'2022',km:'9 800 km',p:11900,st:'Disponível'},
+ {n:'Microcar Dué',b:'Microcar',y:'2015',km:'40 200 km',p:4900,st:'Vendido'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const euro=n=>n==null?'Preço sob consulta':n.toLocaleString('pt-PT')+' €';
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return `rgb(${Math.min(r,255)},${Math.min(g,255)},${Math.min(b,255)})`};
+const car=(col,kind)=>{const suv=kind==='SUV',pro=kind==='Profissional',dk=shade(col,.82);
+ const body=pro?'M30 120 L34 70 Q38 50 62 48 L130 46 L132 34 Q134 26 146 26 L262 26 Q276 26 276 40 L278 120 Z':suv?'M24 122 L30 92 Q36 74 62 70 L92 46 Q104 34 128 34 L198 34 Q222 34 236 52 L256 74 Q274 80 276 98 L278 122 Z':'M28 122 L32 96 Q38 80 62 76 L96 48 Q108 38 130 38 L196 38 Q218 38 232 56 L252 78 Q270 84 272 100 L274 122 Z';
+ const win=pro?'M64 58 L124 56 L124 86 L56 88 Z':'M104 52 Q112 46 130 46 L160 46 L160 78 L82 80 Z M170 46 L196 46 Q212 46 224 60 L238 78 L170 78 Z';
+ return `<svg viewBox="0 0 300 160" role="img" aria-label="Ilustração do veículo"><ellipse cx="150" cy="140" rx="128" ry="9" fill="#000" opacity=".14"/><path d="${body}" fill="${col}" stroke="#2C2E36" stroke-width="3" stroke-linejoin="round"/><path d="M28 110 L274 110 L274 122 L28 122 Z" fill="${dk}"/><path d="${win}" fill="#2C2E36" opacity=".88"/><path d="M110 54 Q118 50 132 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5" fill="none"/>${pro?'':'<rect x="160" y="46" width="10" height="34" fill="'+col+'"/>'}<rect x="256" y="92" width="16" height="8" rx="3" fill="#FFE6A0" stroke="#2C2E36" stroke-width="1.5"/><circle cx="82" cy="124" r="22" fill="#2C2E36"/><circle cx="82" cy="124" r="9" fill="#b8bac0"/><circle cx="222" cy="124" r="22" fill="#2C2E36"/><circle cx="222" cy="124" r="9" fill="#b8bac0"/>${kind==='Elétrico'?'<path d="M150 88 L142 100 H149 L145 110 L156 96 H149 Z" fill="#00C7A5" stroke="#2C2E36" stroke-width="1.2"/>':''}</svg>`};
+const card=m=>`<article class="card"><div class="pic photo">${m.stock?'<span class="tag g">Em stock</span>':''}<img loading="lazy" src="${m.photos[0]}" alt="${esc(m.brand+' '+m.name)}" data-c="${m.colors[0][1]}" data-k="${m.type}"></div><div class="bd"><div class="brand">${esc(m.brand)} · ${esc(m.type)}</div><h3>${esc(m.name)}</h3><div class="specs"><span>Sem carta</span><span>${m.colors.length} cores</span>${m.type==='Elétrico'?'<span>100% elétrico</span>':''}</div><div class="price">Preço sob consulta</div><div class="row"><a class="btn b3" href="#modelo-${m.id}">Ver modelo</a><button class="btn b1" type="button" data-td="${m.id}">Test drive</button></div></div></article>`;
+$('#featured').innerHTML=models.filter(m=>m.stock).concat(models.filter(m=>m.type==='Elétrico').slice(0,1)).map(card).join('');
+
+/* filtros novos */
+let fb='Todas',ft='Todos';
+const brands=['Todas',...new Set(models.map(m=>m.brand))],types=['Todos',...new Set(models.map(m=>m.type))];
+const drawNew=()=>{$('#fBrand').innerHTML=brands.map(b=>`<button type="button" class="chip${b===fb?' on':''}" data-b="${esc(b)}" aria-pressed="${b===fb}">${esc(b)}</button>`).join('');
+ $('#fType').innerHTML=types.map(t=>`<button type="button" class="chip${t===ft?' on':''}" data-t="${esc(t)}" aria-pressed="${t===ft}">${esc(t)}</button>`).join('');
+ const list=models.filter(m=>(fb==='Todas'||m.brand===fb)&&(ft==='Todos'||m.type===ft));
+ $('#newGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nenhum modelo com estes filtros. Experimente outra combinação.</div>'};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-brand]');if(a){fb=a.dataset.brand;ft='Todos';drawNew()}});
+$('#fBrand').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){fb=b.dataset.b;drawNew()}});
+$('#fType').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){ft=t.dataset.t;drawNew()}});
+drawNew();
+/* usados */
+$('#uBrand').innerHTML+= [...new Set(used.map(u=>u.b))].map(b=>`<option>${esc(b)}</option>`).join('');
+const drawUsed=()=>{const b=$('#uBrand').value,mx=+$('#uMax').value||Infinity;const list=used.filter(u=>(!b||u.b===b)&&(u.p==null||u.p<=mx));
+ $('#usedGrid').innerHTML=list.length?list.map(u=>`<article class="card"><div class="pic"><span class="tag ${u.st==='Disponível'?'g':u.st==='Reservado'?'':'r'}">${esc(u.st)}</span>${u.ph?`<img loading="lazy" src="${u.ph}" alt="${esc(u.n)}" data-c="#8d9097" data-k="Citadino">`:car(['#8d9097','#f4f2ec','#2f6fb3','#c33a2c'][u.n.length%4],'Citadino')}</div><div class="bd"><div class="brand">${esc(u.b)} · ${esc(u.y)}</div><h3>${esc(u.n)}</h3><div class="specs"><span>${esc(u.km)}</span><span>Revisto na oficina</span></div><div class="price">${euro(u.p)}</div><div class="row"><button class="btn b1" type="button" data-int="${esc(u.n)}" ${u.st==='Vendido'?'disabled style="opacity:.5;cursor:not-allowed"':''}>Tenho interesse</button></div></div></article>`).join(''):'<div class="empty">Sem usados com estes filtros neste momento. Deixe-nos o seu contacto e avisamos quando chegar.</div>'};
+$('#uBrand').addEventListener('change',drawUsed);$('#uMax').addEventListener('change',drawUsed);drawUsed();
+/* financiamento */
+const pmt=(P,n,tan)=>{const r=tan/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+const calc=()=>{const P=Math.max(0,(+$('#cP').value||0)-(+$('#cE').value||0)),n=+$('#cN').value,t=+$('#cT').value||0,m=pmt(P,n,t);
+ $('#cOut').textContent=P?m.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'—';$('#cSum').textContent=`Montante financiado ${P.toLocaleString('pt-PT')} € em ${n} meses`};
+['#cP','#cE','#cN','#cT'].forEach(s=>$(s).addEventListener('input',calc));calc();
+$('#cAsk').addEventListener('click',()=>toast('Pedido de pré-aprovação simulado. No site real, segue para o CRM com a simulação.'));
+/* modelo */
+const showModel=id=>{const m=models.find(x=>x.id===id)||models[0];let ci=0;
+ $('#mCrumb').textContent=m.name;$('#mBrand').textContent=m.brand;$('#mName').textContent=m.name;$('#mDesc').textContent=m.desc;$('#mPrice').textContent='Preço sob consulta';
+ $('#mTags').innerHTML=`<span class="tag">Sem carta</span><span class="tag d">${esc(m.type)}</span>${m.stock?'<span class="tag g">Em stock</span>':''}`;
+ $('#mMonthly').textContent=pmt(11000,60,8.9).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ let pi=0;const shot=()=>{$('#mPic').innerHTML=`<img src="${m.photos[pi]}" alt="${esc(m.brand+' '+m.name)}, fotografia ${pi+1}" data-c="${m.colors[0][1]}" data-k="${m.type}">`;$$('#mThumbs button').forEach((b,i)=>{b.classList.toggle('on',i===pi);b.setAttribute('aria-pressed',i===pi)})};
+ $('#mThumbs').innerHTML=m.photos.map((u,i)=>`<button type="button" data-pi="${i}" aria-label="Fotografia ${i+1}"><img loading="lazy" src="${u}" alt="" data-c="${m.colors[0][1]}" data-k="${m.type}"></button>`).join('');
+ $('#mThumbs').onclick=e=>{const b=e.target.closest('[data-pi]');if(b){pi=+b.dataset.pi;shot()}};shot();
+ const paint=()=>{$('#mColorName').textContent='Cor escolhida: '+m.colors[ci][0];$$('#mColors button').forEach((b,i)=>{b.classList.toggle('on',i===ci);b.setAttribute('aria-pressed',i===ci)})};
+ $('#mColors').innerHTML=m.colors.map((c,i)=>`<button type="button" style="background-color:${c[1]};${c[2]?`background-image:url('${c[2]}')`:''}" aria-label="${esc(c[0])}" title="${esc(c[0])}" data-ci="${i}"></button>`).join('');
+ $('#mColors').onclick=e=>{const b=e.target.closest('[data-ci]');if(b){ci=+b.dataset.ci;paint()}};paint();
+ $('#mSpecs').innerHTML=[['Marca',m.brand],['Categoria',m.type],['Carta necessária','Não (quadriciclo ligeiro)'],['Motorização',m.type==='Elétrico'?'Elétrica':'Diesel ou elétrica, conforme versão'],['Lugares','2'],['Autonomia / consumo','A confirmar com a marca'],['Velocidade máxima','45 km/h']].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+ $('#mTd').onclick=()=>openTd(m.id);$('#mQuote').onclick=()=>openTd(m.id,'Pedir orçamento');
+ $('#mWa').href='https://wa.me/351964408729?text='+encodeURIComponent(`Olá, tenho interesse no ${m.brand} ${m.name}.`)};
+/* rotas */
+const views=['inicio','novos','usados','servicos','financiamento','sobre','contactos'];
+const route=()=>{let h=(location.hash||'#inicio').slice(1),v=h;
+ if(h.startsWith('modelo-')){v='modelo';showModel(h.slice(7))}
+ if(v!=='modelo'&&!views.includes(v))v='inicio';
+ $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ $$('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='modelo'?'novos':v)));
+ $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))};
+addEventListener('hashchange',route);route();
+$('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+/* test drive */
+const dlg=$('#dlg');
+$('#dlgModel').innerHTML=models.map(m=>`<option value="${m.id}">${esc(m.brand)} ${esc(m.name)}</option>`).join('');
+const openTd=(id,title)=>{$('#dlgTitle').textContent=title||'Agendar test drive';if(id)$('#dlgModel').value=id;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-td]');if(t){openTd(t.dataset.td)}const i=e.target.closest('[data-int]');if(i&&!i.disabled)toast(`Interesse em “${i.dataset.int}” registado (simulação).`)});
+$('#dlgX').addEventListener('click',()=>dlg.close());
+/* formulários */
+let tt;const toast=msg=>{$('#toastMsg').textContent=msg;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4200)};
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();toast(`${f.dataset.form}: pedido simulado. No site real, entra no CRM e avisa a equipa.`);f.reset();if(f.id==='dlgForm')dlg.close()});
+/* fotos: se não carregarem, mostra a ilustração */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.c&&!i.dataset.f){i.dataset.f=1;const w=document.createElement('div');w.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:#f3f2ee';w.innerHTML=car(i.dataset.c,i.dataset.k);i.replaceWith(w)}},true);
+const imgFb=i=>{if(i.dataset.f)return;i.dataset.f=1;const w=document.createElement('div');w.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:#f3f2ee';w.innerHTML=car(i.dataset.c,i.dataset.k);i.replaceWith(w)};
+$$('img[data-c]').forEach(i=>{if(i.complete&&!i.naturalWidth)imgFb(i)});
+/* logótipos: alternativa em texto se não carregarem */
+const logoFb=i=>{if(i.dataset.f)return;i.dataset.f=1;if(i.dataset.txt){i.hidden=true;i.nextElementSibling.hidden=false}else if(i.dataset.alt){const t=document.createElement('span');t.className='wm';t.textContent=i.dataset.alt;i.replaceWith(t)}else if(i.dataset.hide){i.hidden=true}};
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&(i.dataset.txt||i.dataset.alt||i.dataset.hide))logoFb(i)},true);
+$$('img[data-txt],img[data-alt],img[data-hide]').forEach(i=>{if(i.complete&&!i.naturalWidth)logoFb(i)});
+/* cookies */
+let seen=false;try{seen=localStorage.getItem('cl-ck')}catch(e){}
+if(!seen)$('#cookie').classList.add('on');
+$('#cookie').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('cl-ck',b.dataset.ck)}catch(e){}$('#cookie').classList.remove('on')});
+}
+</script>
+</body>
+</html>
