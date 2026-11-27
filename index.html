@@ -35,11 +35,11 @@ p{margin:0 0 .9em}
 .top span,.top a{white-space:nowrap;text-decoration:none;font-weight:600}
 .top .l{display:flex;flex-wrap:wrap;gap:4px 18px}
 header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line)}
-header .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:76px}
 .logo{display:inline-flex;flex-direction:column;background:var(--y);color:#111;font-family:"Caveat Brush","Comic Sans MS","Segoe Print",cursive;line-height:.9;padding:.16em .42em .2em .28em;text-decoration:none;font-size:26px;flex:none}
 .logo span:last-child{padding-left:1.35em}
-nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav.main a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--g)}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
+nav.main a{padding:10px 9px;white-space:nowrap;border-radius:8px;text-decoration:none;font-weight:600;color:var(--g)}
 nav.main a.on,nav.main a:hover{color:var(--o2);background:#fff6df}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:var(--alt);font-size:22px;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;font:700 16px/1 "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -173,7 +173,51 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 .toast .leo{width:42px}
 .leo{display:block;overflow:visible}
 .empty{padding:30px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
-@media(max-width:960px){nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(4vw,16px) 16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}.burger{display:block}header .cta{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .grid{grid-template-columns:1fr 1fr}.model{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.trust,.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Natal (some sozinho depois de 31/12) ---------- */
+.xmas-hidden{display:none!important}
+.xmas-bar{background:var(--g);color:#e9e9ec;font-size:15px;position:relative}
+.xmas-bar .in{display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;padding:9px 52px;text-align:center}
+.xmas-bar strong{color:#fff}.xmas-bar .star{color:var(--y)}
+.xmas-bar button.lnk{background:none;border:0;color:var(--y);font:700 15px "Source Sans 3",sans-serif;cursor:pointer;padding:4px;white-space:nowrap}
+.xmas-bar button.lnk:hover{text-decoration:underline}
+.xmas-bar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;color:rgba(255,255,255,.75);width:40px;height:40px;font-size:22px}
+.brandlogo{position:relative}
+.santa-hat{position:absolute;left:-12px;top:-14px;width:44px;height:34px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.lights{position:absolute;left:0;right:0;top:100%;height:30px;overflow:hidden;pointer-events:none;z-index:1}
+.lights svg{width:100%;height:100%;display:block}
+.lights .bulb{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);animation:fall linear infinite}
+.snow i:nth-child(3n){width:5px;height:5px;background:radial-gradient(circle,rgba(200,16,46,.55),rgba(200,16,46,0) 70%)}
+.snow i:nth-child(4n){width:10px;height:10px}
+@keyframes fall{to{transform:translate3d(var(--drift,20px),110vh,0)}}
+.hero .wrap{position:relative;z-index:1}
+.gift{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);background:radial-gradient(ellipse at 85% 0%,rgba(255,190,0,.3),transparent 55%),linear-gradient(135deg,#2C2E36,#1b1c21);color:#d7d8dc;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;box-shadow:0 26px 60px rgba(0,0,0,.2)}
+.gift::after{content:"";position:absolute;top:0;bottom:0;left:calc(79% - 13px);width:26px;background:linear-gradient(90deg,#c8102e,#e23a4f 50%,#c8102e);opacity:.92}
+.gift::before{content:"";position:absolute;left:58%;right:0;top:calc(50% - 13px);height:26px;background:linear-gradient(180deg,#c8102e,#e23a4f 50%,#c8102e);opacity:.92}
+.gift>*{position:relative;z-index:1}
+.gift .eyebrow{color:var(--y);font-weight:700}
+.gift h2{color:#fff}
+.gift ul{list-style:none;padding:0;display:grid;gap:8px;margin:16px 0 22px}
+.gift li::before{content:"✦ ";color:var(--y)}
+.gift-tag{justify-self:center;background:#fffaf0;color:var(--ink);border-radius:18px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:rotate(-3deg);max-width:300px;text-align:center;border:2px dashed rgba(200,16,46,.35)}
+.gift-tag .leo{width:120px;margin:-6px auto 6px}
+.gift-tag b{display:block;font-size:22px;line-height:1.15;margin-bottom:4px}
+.gift-tag .val{display:block;margin-top:10px;font-weight:900;font-size:26px;color:#c8102e}
+.xmas-music{position:fixed;left:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:0;background:var(--g);color:#fff;font:700 15px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.xmas-music .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:16px}
+.xmas-music .eq i{width:3px;background:var(--y);border-radius:2px;height:30%}
+.xmas-music.playing .eq i{animation:eq .9s ease-in-out infinite}
+.xmas-music.playing .eq i:nth-child(2){animation-delay:.2s}.xmas-music.playing .eq i:nth-child(3){animation-delay:.4s}.xmas-music.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.cookie{bottom:80px}
+@media(max-width:900px){.gift{grid-template-columns:minmax(0,1fr)}.gift::after{left:calc(50% - 13px);top:auto;height:13rem;bottom:0}.gift::before{left:0;top:auto;bottom:6.2rem}}
+@media(max-width:640px){.xmas-bar{font-size:14px}.xmas-bar .in{padding:8px 46px 8px 12px}.xmas-music .label{display:none}.xmas-music{padding:12px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.lights .bulb{animation:none}.xmas-music.playing .eq i{animation:none;height:70%}}
+@media(max-width:1180px){header .cta{display:none}}
+@media(max-width:960px){nav.main{display:none;flex-wrap:wrap;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(4vw,16px) 16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}.burger{display:block}header .cta{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .grid{grid-template-columns:1fr 1fr}.model{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.trust,.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.brands{justify-content:center}.brands a{min-width:0;flex:1 1 40%}.brandband .lbl{max-width:none;text-align:center;width:100%}.brandlogo img{height:46px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.g2,.g3,.g4,.two{grid-template-columns:minmax(0,1fr)}footer .grid{grid-template-columns:minmax(0,1fr)}.top .hide-s{display:none}.wa-float span{display:none}.wa-float{padding:5px}.cookie{left:8px;right:8px;max-width:none;bottom:84px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -237,6 +281,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <g id="ic-tow"><path d="M4 32V22h12l4-8h8v18M28 26h10l6 6M28 14l12-8M40 6v8M16 34h14" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/><circle cx="34" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/></g>
 </defs></svg>
 
+<div class="xmas-bar" data-xmas data-until="2026-12-31" role="region" aria-label="Mensagem de Natal"><div class="in"><span><span class="star">✦</span> <strong>Boas Festas da Casa Leorne</strong> · Ofereça liberdade este Natal: venha experimentar o seu próximo veículo.</span><button class="lnk" type="button" data-td="">Agendar test drive de Natal →</button></div><button class="x" type="button" aria-label="Fechar mensagem">×</button></div>
 <div class="proto">Protótipo de demonstração preparado pela <b>Impact Force</b>. Não é o site oficial da Casa Leorne; preços, fichas e anúncios são ilustrativos. Fotografias do site atual da Casa Leorne.</div>
 
 <div class="top"><div class="wrap">
@@ -245,18 +290,18 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 </div></div>
 
 <header><div class="wrap" style="position:relative">
- <a class="brandlogo" href="#inicio" aria-label="Casa Leorne, início"><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1"><span class="logo" hidden><span>Casa</span><span>Leorne</span></span></a>
+ <a class="brandlogo" href="#inicio" aria-label="Casa Leorne, início"><svg class="santa-hat" data-xmas data-until="2026-12-31" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 24 C10 6 24 0 34 10 C30 12 28 16 30 22 Z" fill="#c8102e"/><rect x="2" y="21" width="30" height="7" rx="3.5" fill="#fff"/><circle cx="34" cy="10" r="4" fill="#fff"/></svg><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1"><span class="logo" hidden><span>Casa</span><span>Leorne</span></span></a>
  <nav class="main" id="nav" aria-label="Menu principal">
-  <a href="#inicio">Início</a><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#servicos">Oficina e serviços</a><a href="#financiamento">Financiamento</a><a href="#sobre">Sobre nós</a><a href="#contactos">Contactos</a>
+  <a href="#inicio">Início</a><a href="#natal" data-xmas data-until="2026-12-31">🎁 Natal</a><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#servicos">Oficina e serviços</a><a href="#financiamento">Financiamento</a><a href="#sobre">Sobre nós</a><a href="#contactos">Contactos</a>
  </nav>
  <button class="btn b1 cta" type="button" data-td="">Agendar test drive</button>
  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
-</div></header>
+</div><div class="lights" data-xmas data-until="2026-12-31" aria-hidden="true"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,6 Q1.47,18 2.94,6 Q4.41,18 5.88,6 Q7.35,18 8.82,6 Q10.29,18 11.76,6 Q13.24,18 14.71,6 Q16.18,18 17.65,6 Q19.12,18 20.59,6 Q22.06,18 23.53,6 Q25.00,18 26.47,6 Q27.94,18 29.41,6 Q30.88,18 32.35,6 Q33.82,18 35.29,6 Q36.76,18 38.24,6 Q39.71,18 41.18,6 Q42.65,18 44.12,6 Q45.59,18 47.06,6 Q48.53,18 50.00,6 Q51.47,18 52.94,6 Q54.41,18 55.88,6 Q57.35,18 58.82,6 Q60.29,18 61.76,6 Q63.24,18 64.71,6 Q66.18,18 67.65,6 Q69.12,18 70.59,6 Q72.06,18 73.53,6 Q75.00,18 76.47,6 Q77.94,18 79.41,6 Q80.88,18 82.35,6 Q83.82,18 85.29,6 Q86.76,18 88.24,6 Q89.71,18 91.18,6 Q92.65,18 94.12,6 Q95.59,18 97.06,6 Q98.53,18 100.00,6" fill="none" stroke="#2C2E36" stroke-width=".35" vector-effect="non-scaling-stroke"/><ellipse class="bulb" cx="1.47" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-0.00s"/><ellipse class="bulb" cx="4.41" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-0.37s"/><ellipse class="bulb" cx="7.35" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-0.74s"/><ellipse class="bulb" cx="10.29" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-1.11s"/><ellipse class="bulb" cx="13.24" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-1.48s"/><ellipse class="bulb" cx="16.18" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-1.85s"/><ellipse class="bulb" cx="19.12" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-2.22s"/><ellipse class="bulb" cx="22.06" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-0.19s"/><ellipse class="bulb" cx="25.00" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-0.56s"/><ellipse class="bulb" cx="27.94" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-0.93s"/><ellipse class="bulb" cx="30.88" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-1.30s"/><ellipse class="bulb" cx="33.82" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-1.67s"/><ellipse class="bulb" cx="36.76" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-2.04s"/><ellipse class="bulb" cx="39.71" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-0.01s"/><ellipse class="bulb" cx="42.65" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-0.38s"/><ellipse class="bulb" cx="45.59" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-0.75s"/><ellipse class="bulb" cx="48.53" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-1.12s"/><ellipse class="bulb" cx="51.47" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-1.49s"/><ellipse class="bulb" cx="54.41" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-1.86s"/><ellipse class="bulb" cx="57.35" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-2.23s"/><ellipse class="bulb" cx="60.29" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-0.20s"/><ellipse class="bulb" cx="63.24" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-0.57s"/><ellipse class="bulb" cx="66.18" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-0.94s"/><ellipse class="bulb" cx="69.12" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-1.31s"/><ellipse class="bulb" cx="72.06" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-1.68s"/><ellipse class="bulb" cx="75.00" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-2.05s"/><ellipse class="bulb" cx="77.94" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-0.02s"/><ellipse class="bulb" cx="80.88" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-0.39s"/><ellipse class="bulb" cx="83.82" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-0.76s"/><ellipse class="bulb" cx="86.76" cy="13.5" rx=".55" ry="2.6" fill="#E88A05" style="animation-delay:-1.13s"/><ellipse class="bulb" cx="89.71" cy="13.5" rx=".55" ry="2.6" fill="#FFBE00" style="animation-delay:-1.50s"/><ellipse class="bulb" cx="92.65" cy="13.5" rx=".55" ry="2.6" fill="#c8102e" style="animation-delay:-1.87s"/><ellipse class="bulb" cx="95.59" cy="13.5" rx=".55" ry="2.6" fill="#00C7A5" style="animation-delay:-2.24s"/><ellipse class="bulb" cx="98.53" cy="13.5" rx=".55" ry="2.6" fill="#ffffff" style="animation-delay:-0.21s"/></svg></div></header>
 
 <main>
 <!-- INICIO -->
 <section class="view" id="v-inicio" aria-label="Início">
- <div class="hero"><div class="wrap">
+ <div class="hero"><div class="snow" data-xmas data-until="2026-12-31" aria-hidden="true"><i style="left:41%;animation-duration:10s;animation-delay:-12s;--drift:-12px"></i><i style="left:68%;animation-duration:9s;animation-delay:-11s;--drift:-39px"></i><i style="left:64%;animation-duration:11s;animation-delay:-1s;--drift:-23px"></i><i style="left:53%;animation-duration:9s;animation-delay:-7s;--drift:-27px"></i><i style="left:54%;animation-duration:8s;animation-delay:-3s;--drift:-30px"></i><i style="left:80%;animation-duration:8s;animation-delay:-12s;--drift:-17px"></i><i style="left:5%;animation-duration:16s;animation-delay:-4s;--drift:23px"></i><i style="left:18%;animation-duration:16s;animation-delay:-3s;--drift:27px"></i><i style="left:87%;animation-duration:10s;animation-delay:-3s;--drift:-21px"></i><i style="left:12%;animation-duration:16s;animation-delay:-2s;--drift:-29px"></i><i style="left:26%;animation-duration:15s;animation-delay:-13s;--drift:24px"></i><i style="left:74%;animation-duration:15s;animation-delay:-11s;--drift:17px"></i><i style="left:23%;animation-duration:11s;animation-delay:-2s;--drift:26px"></i><i style="left:63%;animation-duration:13s;animation-delay:-14s;--drift:29px"></i><i style="left:9%;animation-duration:9s;animation-delay:-13s;--drift:-34px"></i><i style="left:43%;animation-duration:10s;animation-delay:-15s;--drift:11px"></i><i style="left:85%;animation-duration:9s;animation-delay:-10s;--drift:32px"></i><i style="left:44%;animation-duration:15s;animation-delay:-14s;--drift:-36px"></i><i style="left:11%;animation-duration:12s;animation-delay:-15s;--drift:-11px"></i><i style="left:93%;animation-duration:12s;animation-delay:-14s;--drift:32px"></i><i style="left:49%;animation-duration:13s;animation-delay:-0s;--drift:21px"></i><i style="left:21%;animation-duration:9s;animation-delay:-15s;--drift:-16px"></i><i style="left:98%;animation-duration:12s;animation-delay:-4s;--drift:-22px"></i><i style="left:50%;animation-duration:15s;animation-delay:-2s;--drift:-24px"></i><i style="left:51%;animation-duration:16s;animation-delay:-8s;--drift:-36px"></i><i style="left:55%;animation-duration:16s;animation-delay:-8s;--drift:21px"></i></div><div class="wrap">
   <div>
    <div style="display:flex;align-items:center;gap:12px"><img class="seal" src="assets/casaleorne/logos/100anos.png" alt="Selo 100 anos Casa Leorne" data-hide="1"><span class="tag d">Há mais de 100 anos em Viseu</span></div>
    <h1 style="margin-top:14px">Liberdade para se deslocar, sem precisar de carta</h1>
@@ -267,9 +312,9 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div class="stage" aria-hidden="true">
    <div class="road"></div>
    <div class="photo-frame"><img src="assets/casaleorne/carousel/mgo_plus_branco.webp" alt="Microcar M.Go Plus branco no showroom da Casa Leorne" data-c="#f2efe6" data-k="Citadino"></div>
-   <svg class="leo" viewBox="-6 -4 232 196"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-wave"/></svg>
+   <svg class="leo" viewBox="-6 -24 232 216"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-wave"/><g data-xmas data-until="2026-12-31"><path d="M64 50 C70 18 104 6 130 22 C124 30 124 38 128 46 Z" fill="#c8102e" stroke="#2C2E36" stroke-width="2.5" stroke-linejoin="round"/><rect x="56" y="42" width="78" height="14" rx="7" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/><circle cx="130" cy="20" r="8" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/></g></svg>
    <div class="instock"><span class="tag g">Em stock</span><b>Microcar M.Go Plus</b>Pronto a entregar</div>
-   <div class="bubble">Olá! Posso ajudar a escolher?</div>
+   <div class="bubble">Feliz Natal! Posso ajudar a escolher?</div>
   </div>
  </div></div>
 
@@ -288,6 +333,19 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div class="grid g3" style="margin-top:20px" id="featured"></div>
  </div></div>
 
+<div class="band" id="natal-sec" data-xmas data-until="2026-12-31" style="padding-bottom:0"><div class="wrap">
+  <div class="gift">
+   <div>
+    <div class="eyebrow">🎄 O presente de Natal da Casa Leorne</div>
+    <h2>Neste Natal, ofereça liberdade a quem mais gosta</h2>
+    <p>O primeiro veículo de um filho, mais autonomia para os pais, um utilitário para o negócio. Venha escolher connosco até 31 de dezembro.</p>
+    <ul><li>Test drive de Natal, sem compromisso</li><li>Avaliação da sua retoma na hora</li><li>Entrega com laço, pronta para a manhã de Natal</li></ul>
+    <button class="btn b2" type="button" data-td="">Quero o meu test drive de Natal</button>
+    <p class="note" style="color:#b9bbc2;margin:14px 0 0">Campanha de exemplo para o protótipo; condições a definir com a Casa Leorne.</p>
+   </div>
+   <div class="gift-tag"><svg class="leo" viewBox="-6 -24 232 216" aria-hidden="true"><use href="#leo-body"/><use href="#leo-happy"/><use href="#leo-arms"/><g ><path d="M64 50 C70 18 104 6 130 22 C124 30 124 38 128 46 Z" fill="#c8102e" stroke="#2C2E36" stroke-width="2.5" stroke-linejoin="round"/><rect x="56" y="42" width="78" height="14" rx="7" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/><circle cx="130" cy="20" r="8" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/></g></svg><b>Entrega de Natal com laço</b><small>Para compras até 31/12</small><span class="val">Oferta</span></div>
+  </div>
+ </div></div>
  <div class="band alt"><div class="wrap">
   <h2>Tudo o que o seu veículo precisa</h2>
   <div class="grid g4 services" style="margin-top:18px">
@@ -468,6 +526,8 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
  <div class="legal"><span>© 2026 Casa Leorne Lda · Viseu · Política de privacidade · Livro de reclamações</span><span>Logótipo Microcar: Wikimedia Commons, CC BY-SA 4.0 · By <a href="https://zazzouneto.github.io/impact-force-site/">Impact Force</a> · Evolução tecnológica para o seu negócio</span></div>
 </div></footer>
 
+<button type="button" class="xmas-music" id="xmasMusic" data-xmas data-until="2026-12-31" aria-pressed="false" aria-label="Tocar música de Natal (Jingle Bells em jazz)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="label">Jingle Bells (jazz)</span></button>
+<audio id="xmasAudio" src="audio/jingle-bells-jazz.mp3" preload="none" loop></audio>
 <a class="wa-float" href="https://wa.me/351964408729?text=Ol%C3%A1%20Casa%20Leorne!" aria-label="Falar no WhatsApp"><svg class="leo" viewBox="-6 -4 232 196" aria-hidden="true"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-arms"/></svg><span>Fale com o Leo</span></a>
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies">
@@ -564,7 +624,7 @@ const showModel=id=>{const m=models.find(x=>x.id===id)||models[0];let ci=0;
  $('#mWa').href='https://wa.me/351964408729?text='+encodeURIComponent(`Olá, tenho interesse no ${m.brand} ${m.name}.`)};
 /* rotas */
 const views=['inicio','novos','usados','servicos','financiamento','sobre','contactos'];
-const route=()=>{let h=(location.hash||'#inicio').slice(1),v=h;
+const route=()=>{let h=(location.hash||'#inicio').slice(1),v=h;if(h==='natal'){$$('section.view').forEach(x=>x.classList.toggle('on',x.id==='v-inicio'));$$('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#natal'));$('#nav').classList.remove('open');const g=$('#natal-sec');if(g)requestAnimationFrame(()=>g.scrollIntoView({block:'start'}));return}
  if(h.startsWith('modelo-')){v='modelo';showModel(h.slice(7))}
  if(v!=='modelo'&&!views.includes(v))v='inicio';
  $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -590,6 +650,13 @@ $$('img[data-c]').forEach(i=>{if(i.complete&&!i.naturalWidth)imgFb(i)});
 const logoFb=i=>{if(i.dataset.f)return;i.dataset.f=1;if(i.dataset.txt){i.hidden=true;i.nextElementSibling.hidden=false}else if(i.dataset.alt){const t=document.createElement('span');t.className='wm';t.textContent=i.dataset.alt;i.replaceWith(t)}else if(i.dataset.hide){i.hidden=true}};
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&(i.dataset.txt||i.dataset.alt||i.dataset.hide))logoFb(i)},true);
 $$('img[data-txt],img[data-alt],img[data-hide]').forEach(i=>{if(i.complete&&!i.naturalWidth)logoFb(i)});
+/* Natal: esconder depois da data, fechar barra, música */
+const hoje=new Date();$$('[data-xmas]').forEach(el=>{if(hoje>new Date(el.getAttribute('data-until')+'T23:59:59'))el.classList.add('xmas-hidden')});
+const xbar=$('.xmas-bar');if(xbar){try{if(sessionStorage.getItem('cl-xmas-closed')==='1')xbar.classList.add('xmas-hidden')}catch(e){}xbar.querySelector('.x').addEventListener('click',()=>{xbar.classList.add('xmas-hidden');try{sessionStorage.setItem('cl-xmas-closed','1')}catch(e){}})}
+const mBtn=$('#xmasMusic'),mAudio=$('#xmasAudio');
+if(mBtn&&mAudio){mAudio.volume=.4;const setM=on=>{mBtn.classList.toggle('playing',on);mBtn.setAttribute('aria-pressed',String(on));mBtn.querySelector('.label').textContent=on?'A tocar · pausar':'Jingle Bells (jazz)'};
+ mBtn.addEventListener('click',()=>{if(mAudio.paused){const pr=mAudio.play();if(pr&&pr.catch)pr.catch(()=>setM(false));setM(true)}else{mAudio.pause();setM(false)}});
+ mAudio.addEventListener('pause',()=>setM(false));mAudio.addEventListener('play',()=>setM(true))}
 /* cookies */
 let seen=false;try{seen=localStorage.getItem('cl-ck')}catch(e){}
 if(!seen)$('#cookie').classList.add('on');

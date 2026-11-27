@@ -50,7 +50,7 @@ def inline(match):
     return cache[rel]
 
 
-out = re.sub(r"assets/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg)", inline, html)
+out = re.sub(r"(?:assets|audio)/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|mp3)", inline, html)
 target = ROOT / "casa-leorne-prototipo-offline.html"
 target.write_text(out, encoding="utf-8")
 embedded = sum(1 for v in cache.values() if v.startswith("data:"))
