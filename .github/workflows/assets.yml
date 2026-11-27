@@ -22,7 +22,9 @@ jobs:
         run: bash scripts/fetch_assets.sh
 
       - name: Gerar ficheiro único offline
-        run: python3 scripts/build_offline.py
+        run: |
+          pip install --quiet pillow
+          python3 scripts/build_offline.py
 
       - name: Guardar no repositório
         run: |
