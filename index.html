@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Leorne · Protótipo do novo site</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Protótipo do novo site da Casa Leorne, veículos sem carta em Viseu. Preparado pela Impact Force.">
+<meta name="description" content="Casa Leorne, concessionário oficial Ligier em Viseu: Myli, JS50 e JS60, peças novas e usadas e oficina multimarca para quadriciclos. Rua José Branquinho, 181, 3510-003 Viseu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ section.view{display:none}section.view.on{display:block}
 .stage .car{position:absolute;left:0;bottom:14%;width:64%}
 .stage .leo{position:absolute;right:-2%;bottom:16%;width:36%}
 .stage .bubble{position:absolute;right:4%;top:30%}
-.bubble{background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.12);max-width:240px;font-size:16px}
+.bubble{background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.12);max-width:240px;font-size:16px}
 .instock{position:absolute;left:44%;top:6%;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 20px rgba(0,0,0,.12);font-size:15px}
 .instock b{display:block;font-size:17px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--y);color:#111;white-space:nowrap}
@@ -79,7 +79,6 @@ section.view{display:none}section.view.on{display:block}
 .card .pic.photo{background:#fff}
 .gallery .main{position:relative}
 .gallery .main img{position:absolute;inset:0;object-fit:contain;padding:8px}
-.card .pic img[data-k="Scooter elétrica"],.card .pic img[data-k="Profissional"]{object-fit:contain;padding:6px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
 .thumbs button{flex:none;width:84px;height:60px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#eee}
 .thumbs button.on{border-color:var(--o)}
@@ -118,6 +117,59 @@ section.view{display:none}section.view.on{display:block}
 .seal{height:64px;width:auto;vertical-align:middle}
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:center}
 .trust b{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1}
+/* peças */
+.pecas-hero{background:var(--g);color:#e9e9ec;position:relative;overflow:hidden}
+.pecas-hero .wrap{padding-block:clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.pecas-hero h1{color:#fff;font-size:clamp(32px,4.4vw,52px)}
+.pecas-hero .lead{font-size:19px;max-width:36em}
+.pbadges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.pbadge{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--y);color:#111;font-weight:700;font-size:15.5px;white-space:nowrap}
+.pbadge svg{width:18px;height:18px;flex:none}
+.pbadge.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--y)}
+.pecas-hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.pecas-art{justify-self:center;position:relative;width:min(100%,360px);aspect-ratio:1}
+.pecas-art .gear{position:absolute;inset:8% 8% auto auto;width:62%;opacity:.95}
+.pecas-art .leo{position:absolute;left:0;bottom:0;width:58%}
+.pecas-art .bubble{position:absolute;left:30%;top:4%}
+.ptypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ptype{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.ptype .top-a{background:var(--g);padding:22px 24px;display:flex;align-items:center;gap:14px;min-height:96px;color:#fff}
+.ptype .top-a img{height:46px;width:auto}
+.ptype .top-a .wm{font:900 22px/1 "Source Sans 3",sans-serif;letter-spacing:.06em}
+.ptype.used .top-a{background:var(--y);color:#111}
+.ptype .bd{padding:22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ptype h2{font-size:26px;margin:0}
+.ptype ul{margin:0;padding-left:20px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.ptools{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin:8px 0 14px}
+.pcount{font-size:15px;color:var(--soft);margin:0 0 16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.part{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.part .hd{display:flex;gap:12px;align-items:flex-start}
+.part .ico{width:52px;height:52px;flex:none;border-radius:12px;background:#fff6df;display:grid;place-items:center}
+.part .ico svg{width:30px;height:30px}
+.part .ico img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.part h3{font-size:18px;margin:2px 0 0}
+.part .meta{font-size:14px;color:var(--soft)}
+.part .flags{display:flex;flex-wrap:wrap;gap:6px}
+.part .flag{font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:var(--alt);color:var(--g);white-space:nowrap}
+.part .flag.k{background:#ffe9b3;color:#5b4300}.part .flag.s{background:#dff6e6;color:#155c2c}
+.part .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.part .ft b{font-size:16px}
+.part .btn{min-height:44px;font-size:15px;padding:0 14px}
+/* oficina multimarca */
+.multi{background:var(--g);color:#e9e9ec;border-radius:20px;padding:clamp(22px,3.4vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin:18px 0 8px;position:relative;overflow:hidden}
+.multi h2{color:#fff;font-size:clamp(26px,3vw,36px)}
+.multi .hl{color:var(--y)}
+.multi ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.multi li::before{content:"✓ ";color:var(--y);font-weight:900}
+.mbrands{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.mbrands span{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-weight:700;font-size:14.5px;white-space:nowrap}
+.mbrands span.l{background:var(--y);color:#111}
+.versions{display:grid;gap:8px;margin:4px 0 14px}
+.versions div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15.5px}
+.versions span{color:var(--soft)}
+.brands .model{flex-direction:column;gap:3px}
 /* modelo */
 .crumbs{font-size:14.5px;color:var(--soft);margin:18px 0}
 .crumbs a{color:var(--soft)}
@@ -217,10 +269,11 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 @media(max-width:640px){.xmas-bar{font-size:14px}.xmas-bar .in{padding:8px 46px 8px 12px}.xmas-music .label{display:none}.xmas-music{padding:12px}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.lights .bulb{animation:none}.xmas-music.playing .eq i{animation:none;height:70%}}
 @media(max-width:1180px){header .cta{display:none}}
-@media(max-width:960px){nav.main{display:none;flex-wrap:wrap;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(4vw,16px) 16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}.burger{display:block}header .cta{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .grid{grid-template-columns:1fr 1fr}.model{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.trust,.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.brands{justify-content:center}.brands a{min-width:0;flex:1 1 40%}.brandband .lbl{max-width:none;text-align:center;width:100%}.brandlogo img{height:46px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.g2,.g3,.g4,.two{grid-template-columns:minmax(0,1fr)}footer .grid{grid-template-columns:minmax(0,1fr)}.top .hide-s{display:none}.wa-float span{display:none}.wa-float{padding:5px}.cookie{left:8px;right:8px;max-width:none;bottom:84px}}
+@media(max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ptools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ptools label:first-child{grid-column:1/-1}.multi,.pecas-hero .wrap{grid-template-columns:minmax(0,1fr)}.pecas-art{width:min(100%,280px)}nav.main{display:none;flex-wrap:wrap;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:10px max(4vw,16px) 16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.main.open{display:flex}.burger{display:block}header .cta{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}footer .grid{grid-template-columns:1fr 1fr}.model{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.trust,.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pgrid,.ptypes,.ptools,.multi ul{grid-template-columns:minmax(0,1fr)}.brands{justify-content:center}.brands a{min-width:0;flex:1 1 40%}.brandband .lbl{max-width:none;text-align:center;width:100%}.brandlogo img{height:46px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.g2,.g3,.g4,.two{grid-template-columns:minmax(0,1fr)}footer .grid{grid-template-columns:minmax(0,1fr)}.top .hide-s{display:none}.wa-float span{display:none}.wa-float{padding:5px}.cookie{left:8px;right:8px;max-width:none;bottom:84px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDealer","name":"Casa Leorne","brand":{"@type":"Brand","name":"Ligier"},"telephone":"+351232423370","email":"geral@casaleorne.com","address":{"@type":"PostalAddress","streetAddress":"Rua José Branquinho, 181","postalCode":"3510-003","addressLocality":"Viseu","addressCountry":"PT"},"openingHours":"Mo-Fr 08:30-12:30,14:00-18:00"}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -278,11 +331,15 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <g id="ic-wrench"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 13-12l-6 6-5-1-1-5z" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g id="ic-euro"><circle cx="24" cy="24" r="18" fill="none" stroke="#E88A05" stroke-width="2.4"/><path d="M30 16a9 9 0 1 0 0 16M14 22h12M14 27h12" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round"/></g>
 <g id="ic-swap"><path d="M8 18h28l-6-6M40 30H12l6 6" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-part"><circle cx="24" cy="24" r="7" fill="none" stroke="#E88A05" stroke-width="2.4"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="13" fill="none" stroke="#E88A05" stroke-width="2.4"/></g>
+<g id="ic-box"><path d="M6 15l18-9 18 9v18l-18 9-18-9z M6 15l18 9 18-9 M24 24v18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="ic-search"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M29 29l11 11" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></g>
+<g id="ic-fast"><path d="M27 4L10 27h12l-3 17 18-24H25z" fill="currentColor"/></g>
 <g id="ic-tow"><path d="M4 32V22h12l4-8h8v18M28 26h10l6 6M28 14l12-8M40 6v8M16 34h14" fill="none" stroke="#E88A05" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/><circle cx="34" cy="34" r="4" fill="none" stroke="#E88A05" stroke-width="2.4"/></g>
 </defs></svg>
 
 <div class="xmas-bar" data-xmas data-until="2026-12-31" role="region" aria-label="Mensagem de Natal"><div class="in"><span><span class="star">✦</span> <strong>Boas Festas da Casa Leorne</strong> · Ofereça liberdade este Natal: venha experimentar o seu próximo veículo.</span><button class="lnk" type="button" data-td="">Agendar test drive de Natal →</button></div><button class="x" type="button" aria-label="Fechar mensagem">×</button></div>
-<div class="proto">Protótipo de demonstração preparado pela <b>Impact Force</b>. Não é o site oficial da Casa Leorne; preços, fichas e anúncios são ilustrativos. Fotografias do site atual da Casa Leorne.</div>
+<div class="proto">Protótipo de demonstração preparado pela <b>Impact Force</b>. Não é o site oficial da Casa Leorne; preços, fichas e anúncios são ilustrativos. Fotografias da Casa Leorne e da Ligier.</div>
 
 <div class="top"><div class="wrap">
  <div class="l"><span>☎ 232 423 370</span><span class="hide-s">Oficina 966 879 839</span><span class="hide-s">Seg–Sex 08h30–12h30 · 14h00–18h00</span></div>
@@ -292,7 +349,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <header><div class="wrap" style="position:relative">
  <a class="brandlogo" href="#inicio" aria-label="Casa Leorne, início"><svg class="santa-hat" data-xmas data-until="2026-12-31" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 24 C10 6 24 0 34 10 C30 12 28 16 30 22 Z" fill="#c8102e"/><rect x="2" y="21" width="30" height="7" rx="3.5" fill="#fff"/><circle cx="34" cy="10" r="4" fill="#fff"/></svg><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1"><span class="logo" hidden><span>Casa</span><span>Leorne</span></span></a>
  <nav class="main" id="nav" aria-label="Menu principal">
-  <a href="#inicio">Início</a><a href="#natal" data-xmas data-until="2026-12-31">🎁 Natal</a><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#servicos">Oficina e serviços</a><a href="#financiamento">Financiamento</a><a href="#sobre">Sobre nós</a><a href="#contactos">Contactos</a>
+  <a href="#inicio">Início</a><a href="#natal" data-xmas data-until="2026-12-31">🎁 Natal</a><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#pecas">Peças</a><a href="#servicos">Oficina</a><a href="#financiamento">Financiamento</a><a href="#sobre">Sobre nós</a><a href="#contactos">Contactos</a>
  </nav>
  <button class="btn b1 cta" type="button" data-td="">Agendar test drive</button>
  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
@@ -305,31 +362,31 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div>
    <div style="display:flex;align-items:center;gap:12px"><img class="seal" src="assets/casaleorne/logos/100anos.png" alt="Selo 100 anos Casa Leorne" data-hide="1"><span class="tag d">Há mais de 100 anos em Viseu</span></div>
    <h1 style="margin-top:14px">Liberdade para se deslocar, sem precisar de carta</h1>
-   <p class="lead">Concessionário oficial Ligier e Microcar, e scooters elétricas Guewer. Novos, usados, oficina própria, retoma e financiamento num só lugar.</p>
+   <p class="lead">Concessionário oficial Ligier no distrito de Viseu. Myli, JS50 e JS60 novos, usados selecionados, peças, oficina multimarca, retoma e financiamento num só lugar.</p>
    <div class="ctas"><a class="btn b1" href="#novos">Ver modelos</a><button class="btn b3" type="button" data-td="">Agendar test drive</button><a class="btn bw" href="https://wa.me/351964408729?text=Ol%C3%A1%20Casa%20Leorne!">WhatsApp</a></div>
-   <div class="ticks"><span>Test drive sem compromisso</span><span>Avaliamos a sua retoma</span><span>Oficina desde 1995</span></div>
+   <div class="ticks"><span>Test drive sem compromisso</span><span>Oficina multimarca</span><span>Peças Ligier com prazo reduzido</span></div>
   </div>
   <div class="stage" aria-hidden="true">
    <div class="road"></div>
-   <div class="photo-frame"><img src="assets/casaleorne/carousel/mgo_plus_branco.webp" alt="Microcar M.Go Plus branco no showroom da Casa Leorne" data-c="#f2efe6" data-k="Citadino"></div>
+   <div class="photo-frame"><img src="assets/ligier/myli/LIGIER-MYLI-MAX-2026-ROUGE.webp" alt="Ligier Myli MAX vermelho" data-c="#c8202a" data-k="Citadino" style="object-fit:contain;background:#ecebe8"></div>
    <svg class="leo" viewBox="-6 -24 232 216"><use href="#leo-body"/><use href="#leo-eyes"/><use href="#leo-wave"/><g data-xmas data-until="2026-12-31"><path d="M64 50 C70 18 104 6 130 22 C124 30 124 38 128 46 Z" fill="#c8102e" stroke="#2C2E36" stroke-width="2.5" stroke-linejoin="round"/><rect x="56" y="42" width="78" height="14" rx="7" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/><circle cx="130" cy="20" r="8" fill="#fff" stroke="#2C2E36" stroke-width="2.5"/></g></svg>
-   <div class="instock"><span class="tag g">Em stock</span><b>Microcar M.Go Plus</b>Pronto a entregar</div>
+   <div class="instock"><span class="tag">Novidade Ligier</span><b>Ligier Myli</b>Diesel ou 100% elétrico</div>
    <div class="bubble">Feliz Natal! Posso ajudar a escolher?</div>
   </div>
  </div></div>
 
  <div class="brandband"><div class="wrap">
-  <span class="lbl">Concessionário oficial no distrito de Viseu</span>
-  <nav class="brands" aria-label="Marcas representadas">
-   <a href="#novos" data-brand="Ligier" aria-label="Ver modelos Ligier"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"></a>
-   <a href="#novos" data-brand="Microcar" class="mc" aria-label="Ver modelos Microcar"><img src="assets/marcas/microcar.png" alt="Microcar" data-alt="MICROCAR"></a>
-   <a href="#novos" data-brand="Guewer" aria-label="Ver modelos Guewer"><span class="wm">GUEWER<small>scooters elétricas</small></span></a>
-   <a href="#novos" data-brand="Ligier Profissional" class="pro" aria-label="Ver modelos Ligier Profissional"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"><small>PROFISSIONAL</small></a>
+  <span class="lbl">Concessionário oficial Ligier no distrito de Viseu</span>
+  <nav class="brands" aria-label="Gama Ligier">
+   <a href="#novos" data-model="Todos" aria-label="Ver toda a gama Ligier"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"></a>
+   <a href="#novos" data-model="Myli" class="model" aria-label="Ver Ligier Myli"><span class="wm">MYLI<small>novidade · também elétrico</small></span></a>
+   <a href="#novos" data-model="JS50" class="model" aria-label="Ver Ligier JS50"><span class="wm">JS50<small>citadino</small></span></a>
+   <a href="#novos" data-model="JS60" class="model" aria-label="Ver Ligier JS60"><span class="wm">JS60<small>SUV sem carta</small></span></a>
   </nav>
  </div></div>
 
  <div class="band"><div class="wrap">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>Em destaque e em stock</h2><p class="note" style="margin:0">Modelos prontos a entregar esta semana.</p></div><a class="btn b3" href="#novos">Ver todos os novos</a></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>A gama Ligier em destaque</h2><p class="note" style="margin:0">Myli, JS50 e JS60, a diesel ou 100% elétricos.</p></div><a class="btn b3" href="#novos">Ver a gama completa</a></div>
   <div class="grid g3" style="margin-top:20px" id="featured"></div>
  </div></div>
 
@@ -338,7 +395,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
    <div>
     <div class="eyebrow">🎄 O presente de Natal da Casa Leorne</div>
     <h2>Neste Natal, ofereça liberdade a quem mais gosta</h2>
-    <p>O primeiro veículo de um filho, mais autonomia para os pais, um utilitário para o negócio. Venha escolher connosco até 31 de dezembro.</p>
+    <p>O primeiro veículo de um filho, mais autonomia para os pais, um Ligier novo à porta. Venha escolher connosco até 31 de dezembro.</p>
     <ul><li>Test drive de Natal, sem compromisso</li><li>Avaliação da sua retoma na hora</li><li>Entrega com laço, pronta para a manhã de Natal</li></ul>
     <button class="btn b2" type="button" data-td="">Quero o meu test drive de Natal</button>
     <p class="note" style="color:#b9bbc2;margin:14px 0 0">Campanha de exemplo para o protótipo; condições a definir com a Casa Leorne.</p>
@@ -349,24 +406,24 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
  <div class="band alt"><div class="wrap">
   <h2>Tudo o que o seu veículo precisa</h2>
   <div class="grid g4 services" style="margin-top:18px">
-   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-wrench"/></svg><h3>Oficina</h3><p>Revisões e reparações para Ligier, Microcar e Guewer, com viatura de substituição.</p><a href="#servicos">Marcar revisão →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-wrench"/></svg><h3>Oficina multimarca</h3><p>Revisões e reparações para quadriciclos de todas as marcas, com viatura de substituição e reboque.</p><a href="#servicos">Marcar na oficina →</a></div>
    <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-swap"/></svg><h3>Retoma</h3><p>Diga-nos qual é o seu veículo atual e recebemos uma proposta de valor.</p><a href="#servicos">Avaliar a minha retoma →</a></div>
    <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-euro"/></svg><h3>Financiamento</h3><p>Simule a prestação e peça pré-aprovação. Intermediário de crédito registado.</p><a href="#financiamento">Simular prestação →</a></div>
-   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-tow"/></svg><h3>Reboque</h3><p>Ficou parado? Tratamos da recolha e da entrega do seu veículo.</p><a href="#contactos">Pedir reboque →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-part"/></svg><h3>Peças novas e usadas</h3><p>Catálogo oficial Ligier e usadas selecionadas. Sob encomenda e com prazo reduzido.</p><a href="#pecas">Consultar uma peça →</a></div>
   </div>
  </div></div>
 
  <div class="band"><div class="wrap trust">
-  <div><b>100+</b>anos de história</div><div><b>3</b>marcas oficiais</div><div><b>1995</b>oficina especializada</div><div><b>24 h</b>resposta a pedidos</div>
+  <div><b>100+</b>anos de história</div><div><b>Ligier</b>concessionário oficial</div><div><b>Todas</b>as marcas na oficina</div><div><b>24 h</b>resposta a pedidos</div>
  </div></div>
 </section>
 
 <!-- NOVOS -->
 <section class="view" id="v-novos" aria-label="Novos">
  <div class="band"><div class="wrap">
-  <h1 style="font-size:clamp(32px,4vw,46px)">Veículos novos sem carta</h1>
-  <p>Escolha a marca ou o tipo. Todos os modelos podem ser experimentados em Viseu.</p>
-  <div class="filters" id="fBrand" role="group" aria-label="Filtrar por marca"></div>
+  <h1 style="font-size:clamp(32px,4vw,46px)">Gama Ligier sem carta</h1>
+  <p>Myli, JS50 e JS60, a diesel ou 100% elétricos. Todos os modelos podem ser experimentados em Viseu.</p>
+  <div class="filters" id="fBrand" role="group" aria-label="Filtrar por modelo"></div>
   <div class="filters" id="fType" role="group" aria-label="Filtrar por tipo" style="margin-top:-12px"></div>
   <div class="grid g3" id="newGrid"></div>
  </div></div>
@@ -380,18 +437,20 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
    <div class="gallery">
     <div class="main" id="mPic"></div>
     <div class="thumbs" id="mThumbs" role="group" aria-label="Fotografias"></div>
-    <p class="credit">Fotografias: Casa Leorne e marcas representadas.</p>
+    <p class="credit">Fotografias: Casa Leorne e Ligier.</p>
     <div class="colors" id="mColors" role="group" aria-label="Escolher cor"></div>
     <p class="note" id="mColorName"></p>
     <h2 style="margin-top:24px">Ficha técnica</h2>
     <table id="mSpecs"></table>
-    <p class="note" style="margin-top:10px">Dados técnicos a carregar a partir da informação oficial de cada marca.</p>
+    <p class="note" style="margin-top:10px">Dados técnicos a confirmar com a informação oficial Ligier.</p>
    </div>
    <aside class="sticky">
     <div class="brand" id="mBrand" style="color:var(--soft);font-weight:600"></div>
     <h1 id="mName" style="font-size:clamp(30px,3.4vw,40px)"></h1>
     <div id="mTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
     <p id="mDesc"></p>
+    <h3 style="font-size:17px;margin:4px 0 8px">Versões disponíveis</h3>
+    <div class="versions" id="mVersions"></div>
     <div style="font-size:24px;font-weight:900;margin:6px 0 2px" id="mPrice"></div>
     <p class="note">Ou desde <span id="mMonthly"></span>/mês com financiamento (simulação).</p>
     <div style="display:grid;gap:10px;margin-top:14px">
@@ -408,13 +467,85 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <section class="view" id="v-usados" aria-label="Seminovos e usados">
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(32px,4vw,46px)">Seminovos e usados</h1>
-  <p>Veículos verificados na nossa oficina, com garantia. Stock atualizado pela equipa.</p>
+  <p>Ligier seminovos e usados, verificados na nossa oficina e com garantia. Stock atualizado pela equipa.</p>
   <div class="two box" style="margin:10px 0 22px">
-   <label>Marca<select id="uBrand"><option value="">Todas</option></select></label>
+   <label>Modelo<select id="uBrand"><option value="">Todos</option></select></label>
    <label>Preço máximo<select id="uMax"><option value="">Qualquer</option><option>6000</option><option>9000</option><option>12000</option></select></label>
   </div>
   <div class="grid g3" id="usedGrid"></div>
-  <p class="note" style="margin-top:14px">O JDM Simpa é o anúncio real do site atual; os restantes são exemplos para o protótipo.</p>
+  <p class="note" style="margin-top:14px">Anúncios de exemplo para o protótipo.</p>
+ </div></div>
+</section>
+
+<!-- PEÇAS (dados em data/pecas.js) -->
+<section class="view" id="v-pecas" aria-label="Peças novas e usadas">
+ <div class="pecas-hero"><div class="wrap">
+  <div>
+   <span class="tag">Peças novas e usadas</span>
+   <h1 style="margin-top:14px">A peça certa para o seu sem carta, sem longas esperas</h1>
+   <p class="lead">Trabalhamos com o catálogo oficial Ligier e temos peças usadas selecionadas, verificadas na nossa oficina.</p>
+   <div class="pbadges">
+    <span class="pbadge"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-box"/></svg>Sob encomenda</span>
+    <span class="pbadge"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-search"/></svg>Consulta de stock</span>
+    <span class="pbadge"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-fast"/></svg>Prazo reduzido</span>
+   </div>
+   <div class="ctas"><a class="btn bw" id="pWaTop" href="https://wa.me/351964408729?text=Ol%C3%A1!%20Gostava%20de%20consultar%20a%20disponibilidade%20de%20uma%20pe%C3%A7a.">Consultar uma peça no WhatsApp</a><a class="btn b2" href="#pecas" data-goto="pPedido">Pedir uma peça</a></div>
+  </div>
+  <div class="pecas-art" aria-hidden="true">
+   <svg class="gear" viewBox="0 0 48 48"><use href="#ic-part"/></svg>
+   <svg class="leo" viewBox="-6 -4 232 196"><use href="#leo-body"/><use href="#leo-wink"/><use href="#leo-plug"/></svg>
+   <div class="bubble">Diga-me o modelo e eu procuro!</div>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <div class="ptypes">
+   <article class="ptype">
+    <div class="top-a"><img src="assets/marcas/ligier.svg" alt="Ligier" data-alt="LIGIER"><span>Catálogo oficial</span></div>
+    <div class="bd">
+     <h2>Peças novas</h2>
+     <p style="margin:0">Peças originais Ligier para o Myli, o JS50, o JS60 e modelos Ligier anteriores, encomendadas diretamente ao catálogo oficial.</p>
+     <ul><li>Garantia de peça original</li><li>Montagem na nossa oficina, se preferir</li></ul>
+     <div class="ptags"><span class="tag">Sob encomenda</span><span class="tag">Prazo reduzido</span></div>
+    </div>
+   </article>
+   <article class="ptype used">
+    <div class="top-a"><svg viewBox="0 0 48 48" style="width:46px;height:46px;color:#111" aria-hidden="true"><use href="#ic-box"/></svg><span class="wm">USADAS</span></div>
+    <div class="bd">
+     <h2>Peças usadas selecionadas</h2>
+     <p style="margin:0">Peças em bom estado, escolhidas e verificadas pela nossa equipa. Uma alternativa económica, também para veículos de outras marcas.</p>
+     <ul><li>Verificadas antes da venda</li><li>Stock variável: consulte a disponibilidade</li></ul>
+     <div class="ptags"><span class="tag">Consulta de stock</span><span class="tag">Prazo reduzido</span></div>
+    </div>
+   </article>
+  </div>
+
+  <h2 style="margin-top:42px">Procurar uma peça</h2>
+  <div class="ptools box">
+   <label>Pesquisar<input id="pQ" type="search" placeholder="Ex.: filtro, pastilhas, farol…" autocomplete="off"></label>
+   <label>Estado<select id="pEstado"><option value="">Novas e usadas</option><option value="nova">Novas (Ligier)</option><option value="usada">Usadas</option></select></label>
+   <label>Categoria<select id="pCat"><option value="">Todas</option></select></label>
+   <label>Modelo<select id="pMod"><option value="">Todos</option><option>Myli</option><option>JS50</option><option>JS60</option><option value="Multimarca">Outras marcas</option></select></label>
+  </div>
+  <p class="pcount" id="pCount" aria-live="polite"></p>
+  <div class="pgrid" id="pGrid"></div>
+
+  <div class="grid g2" style="margin-top:34px;align-items:start" id="pPedido">
+   <div class="box"><h2 style="font-size:26px">Não encontrou a peça? Nós procuramos.</h2>
+    <form data-form="Pedido de peça" id="pForm">
+     <div class="two"><label>Marca e modelo do veículo<input name="veiculo" required placeholder="Ex.: Ligier JS50 de 2019"></label><label>Ano<input name="ano" inputmode="numeric"></label></div>
+     <div class="two"><label>Peça que procura<input name="peca" id="pFormPeca" required></label><label>Referência (opcional)<input name="ref"></label></div>
+     <div class="two"><label>Estado preferido<select name="estado"><option>Nova ou usada</option><option>Só nova (original Ligier)</option><option>Só usada</option></select></label><label>Fotografia (opcional)<input type="file" accept="image/*"></label></div>
+     <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+     <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido.</label>
+     <button class="btn b1" type="submit">Consultar disponibilidade</button>
+    </form>
+   </div>
+   <div class="box"><h3>Como funciona</h3>
+    <ol style="padding-left:20px;margin:0 0 12px"><li>Diz-nos o veículo e a peça (com foto, se puder).</li><li>Confirmamos stock, preço e prazo, normalmente no próprio dia.</li><li>Levanta na loja ou montamos na nossa oficina.</li></ol>
+    <p class="note" style="margin:0">Peças novas: catálogo oficial Ligier, sob encomenda. Peças usadas: sujeitas a disponibilidade.</p>
+   </div>
+  </div>
  </div></div>
 </section>
 
@@ -423,11 +554,22 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(32px,4vw,46px)">Oficina e serviços</h1>
   <p>Especialistas em veículos sem carta desde 1995. Recolha e entrega da viatura e viatura de substituição.</p>
+  <div class="multi">
+   <div>
+    <span class="tag">Oficina multimarca</span>
+    <h2 style="margin-top:12px">Vendemos Ligier. <span class="hl">Reparamos todas as marcas.</span></h2>
+    <p>A venda é exclusiva Ligier, mas a nossa oficina faz a manutenção e a reparação de quadriciclos e veículos sem carta de qualquer marca.</p>
+    <div class="mbrands" aria-label="Marcas que reparamos"><span class="l">Ligier</span><span>Microcar</span><span>Aixam</span><span>Chatenet</span><span>JDM</span><span>Bellier</span><span>Casalini</span><span>e outras</span></div>
+    <a class="btn b2" href="#servicos" data-goto="oficinaForm">Marcar na oficina</a>
+   </div>
+   <ul><li>Revisões e manutenção</li><li>Diagnóstico eletrónico</li><li>Reparação mecânica e elétrica</li><li>Travões, pneus e suspensão</li><li>Peças novas e usadas</li><li>Reboque e viatura de substituição</li></ul>
+  </div>
   <div class="grid g2" style="margin-top:18px;align-items:start">
-   <div class="box"><h2 style="font-size:26px">Marcar revisão ou reparação</h2>
+   <div class="box" id="oficinaForm"><h2 style="font-size:26px">Marcar revisão ou reparação</h2><p class="note" style="margin:-4px 0 4px">Para todas as marcas de quadriciclos.</p>
     <form data-form="Marcação de oficina">
      <div class="two"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telemóvel<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
-     <div class="two"><label>Veículo<input name="veiculo" placeholder="Ex.: Ligier JS50 de 2019"></label><label>Matrícula<input name="mat"></label></div>
+     <div class="two"><label>Marca<select name="marca"><option>Ligier</option><option>Microcar</option><option>Aixam</option><option>Chatenet</option><option>JDM</option><option>Bellier</option><option>Casalini</option><option>Outra</option></select></label><label>Modelo e ano<input name="veiculo" placeholder="Ex.: JS50 de 2019"></label></div>
+     <label>Matrícula<input name="mat"></label>
      <div class="two"><label>Serviço<select name="serv"><option>Revisão</option><option>Reparação</option><option>Diagnóstico</option><option>Pneus</option><option>Reboque</option></select></label><label>Data preferida<input type="date" name="data"></label></div>
      <label class="consent"><input type="checkbox" required> Aceito ser contactado sobre este pedido, nos termos da política de privacidade.</label>
      <button class="btn b1" type="submit">Pedir marcação</button>
@@ -447,7 +589,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div class="grid g3" style="margin-top:22px">
    <div class="box"><h3>Garantia e direitos</h3><p class="note" style="margin:0">Informação clara sobre garantias e deveres e direitos dos consumidores.</p></div>
    <div class="box"><h3>Recolha e entrega</h3><p class="note" style="margin:0">Vamos buscar e levar a viatura, dentro da zona de Viseu.</p></div>
-   <div class="box"><h3>Peças e acessórios</h3><p class="note" style="margin:0">Peças originais das três marcas. Peça cotação pelo WhatsApp.</p></div>
+   <div class="box"><h3>Peças novas e usadas</h3><p class="note" style="margin:0">Catálogo oficial Ligier e usadas selecionadas, sob encomenda e com prazo reduzido. <a href="#pecas">Consultar peças →</a></p></div>
   </div>
  </div></div>
 </section>
@@ -478,7 +620,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <!-- SOBRE -->
 <section class="view" id="v-sobre" aria-label="Sobre nós">
  <div class="hero"><div class="wrap">
-  <div><span class="tag d">Desde há mais de um século</span><h1 style="margin-top:14px">Uma casa de Viseu, com quem conhece o seu veículo há gerações</h1><p class="lead">A Casa Leorne dedica-se ao comércio, assistência técnica e manutenção de veículos sem carta, e é concessionária Ligier, Microcar e Guewer para o distrito de Viseu.</p></div>
+  <div><span class="tag d">Desde há mais de um século</span><h1 style="margin-top:14px">Uma casa de Viseu, com quem conhece o seu veículo há gerações</h1><p class="lead">A Casa Leorne dedica-se ao comércio, assistência técnica e manutenção de veículos sem carta, e é concessionária oficial Ligier para o distrito de Viseu, com oficina multimarca.</p></div>
   <div class="stage" aria-hidden="true"><div class="road"></div><svg class="leo" viewBox="-6 -4 232 196" style="right:30%;width:44%"><use href="#leo-body"/><use href="#leo-happy"/><use href="#leo-arms"/></svg><div class="bubble" style="right:6%;top:18%">Somos de cá!</div></div>
  </div></div>
  <div class="band"><div class="wrap">
@@ -486,7 +628,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div class="timeline">
    <div><b>Início</b>Fundação da casa em Viseu, há mais de 100 anos.</div>
    <div><b>1995</b>Abre a oficina especializada em veículos sem carta.</div>
-   <div><b>Hoje</b>Concessionário Ligier, Microcar e Guewer no distrito.</div>
+   <div><b>Hoje</b>Concessionário oficial Ligier e oficina multimarca.</div>
    <div><b>Amanhã</b>Mais elétricos e um atendimento também online.</div>
   </div>
   <p class="note" style="margin-top:14px">Datas e fotografias da equipa a completar com a Casa Leorne.</p>
@@ -507,7 +649,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
     <button class="btn b1" type="submit">Enviar mensagem</button>
    </form></div>
    <div class="grid" style="gap:14px">
-    <div class="box"><h3>Loja e oficina</h3><p style="margin:0">Rua José Branquinho, 185<br>3510-003 Viseu</p><p class="note" style="margin:6px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=40.66122,-7.91900">Abrir no Google Maps</a></p></div>
+    <div class="box"><h3>Loja e oficina</h3><p style="margin:0">Rua José Branquinho, 181<br>3510-003 Viseu</p><p class="note" style="margin:6px 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+Branquinho+181%2C+3510-003+Viseu">Abrir no Google Maps</a></p></div>
     <div class="box"><h3>Telefones</h3><p style="margin:0">Sede 232 423 370<br>Escritório e WhatsApp 964 408 729<br>Oficina 966 879 839<br>geral@casaleorne.com</p></div>
     <div class="box"><h3>Horário</h3><p style="margin:0">Segunda a sexta: 08h30–12h30 e 14h00–18h00<br>Sábado e domingo: encerrado</p></div>
    </div>
@@ -518,12 +660,12 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 
 <footer><div class="wrap">
  <div class="grid">
-  <div><a class="brandlogo" href="#inicio"><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1" style="height:70px"><span class="logo" hidden style="font-size:30px"><span>Casa</span><span>Leorne</span></span></a><p style="margin-top:14px">Veículos sem carta em Viseu há mais de 100 anos. Ligier, Microcar e Guewer.</p></div>
-  <div><h4>Veículos</h4><a href="#novos">Novos</a><a href="#usados">Usados</a><a href="#financiamento">Financiamento</a><a href="#servicos">Retoma</a></div>
-  <div><h4>Serviços</h4><a href="#servicos">Oficina</a><a href="#servicos">Peças e acessórios</a><a href="#contactos">Reboque</a><a href="#sobre">Sobre nós</a></div>
+  <div><a class="brandlogo" href="#inicio"><img src="assets/casaleorne/logos/logo.png" alt="Casa Leorne" data-txt="1" style="height:70px"><span class="logo" hidden style="font-size:30px"><span>Casa</span><span>Leorne</span></span></a><p style="margin-top:14px">Veículos sem carta em Viseu há mais de 100 anos. Concessionário oficial Ligier e oficina multimarca.</p><p style="margin:0">Rua José Branquinho, 181<br>3510-003 Viseu</p></div>
+  <div><h4>Veículos</h4><a href="#novos">Gama Ligier</a><a href="#usados">Usados</a><a href="#financiamento">Financiamento</a><a href="#servicos">Retoma</a></div>
+  <div><h4>Serviços</h4><a href="#servicos">Oficina multimarca</a><a href="#pecas">Peças novas e usadas</a><a href="#contactos">Reboque</a><a href="#sobre">Sobre nós</a></div>
   <div><h4>Contactos</h4><a href="https://wa.me/351964408729">WhatsApp 964 408 729</a><a href="#contactos">232 423 370</a><a href="https://www.instagram.com/casaleorne">Instagram</a><a href="https://www.facebook.com/casaleorneoficial">Facebook</a></div>
  </div>
- <div class="legal"><span>© 2026 Casa Leorne Lda · Viseu · Política de privacidade · Livro de reclamações</span><span>Logótipo Microcar: Wikimedia Commons, CC BY-SA 4.0 · By <a href="https://zazzouneto.github.io/impact-force-site/">Impact Force</a> · Evolução tecnológica para o seu negócio</span></div>
+ <div class="legal"><span>© 2026 Casa Leorne Lda · Viseu · Política de privacidade · Livro de reclamações</span><span>By <a href="https://zazzouneto.github.io/impact-force-site/">Impact Force</a> · Evolução tecnológica para o seu negócio</span></div>
 </div></footer>
 
 <button type="button" class="xmas-music" id="xmasMusic" data-xmas data-until="2026-12-31" aria-pressed="false" aria-label="Tocar música de Natal (Jingle Bells em jazz)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="label">Jingle Bells (jazz)</span></button>
@@ -549,59 +691,61 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="leo" viewBox="-6 -4 232 196" aria-hidden="true"><use href="#leo-body"/><use href="#leo-wink"/><use href="#leo-arms"/></svg><span id="toastMsg"></span></div>
 
+<script src="data/pecas.js"></script>
 <script>
 {
 const models=[
- {id:'mgo-plus',brand:'Microcar',name:'M.Go Plus',type:'Citadino',stock:true,colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Cinza Mineral','#7d8086','assets/casaleorne/cores/cinza_mineral.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/carousel/mgo_plus_branco.webp', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-1.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-2.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-3.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-4.jpg', 'assets/casaleorne/microcar/M.Go_Plus/m.go-plus-5.jpg', 'assets/casaleorne/microcar/M.Go_Plus/banco-plus.webp', 'assets/casaleorne/microcar/M.Go_Plus/jante-plus.webp'],desc:'Ricamente equipado: vidros elétricos, luzes LED diurnas, fecho centralizado e bancos em couro ecológico.'},
- {id:'mgo-x',brand:'Microcar',name:'M.Go X',type:'Citadino',stock:true,colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Cinza Mineral','#7d8086','assets/casaleorne/cores/cinza_mineral.png']],photos:['assets/casaleorne/carousel/mgo_x.webp', 'assets/casaleorne/microcar/M.Go_X/m.go-x-1.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-2.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-3.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-4.jpg', 'assets/casaleorne/microcar/M.Go_X/m.go-x-5.jpg', 'assets/casaleorne/microcar/M.Go_X/banco-x.webp', 'assets/casaleorne/microcar/M.Go_X/jante-x.webp'],desc:'O M.Go com visual mais desportivo, para quem quer dar nas vistas na cidade.'},
- {id:'mcross-x',brand:'Microcar',name:'M.Cross X',type:'SUV',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/M.Cross_X/m.cross-x-1.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-2.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-3.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-4.jpg', 'assets/casaleorne/microcar/M.Cross_X/m.cross-x-5.jpg'],desc:'Estilo aventureiro com proteções e altura ao solo de SUV.'},
- {id:'mcross',brand:'Microcar',name:'M.Cross Inicial',type:'SUV',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-1.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-2.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-3.jpg', 'assets/casaleorne/microcar/M.Cross_Inicial/m.cross-inicial-4.jpg'],desc:'A porta de entrada na gama M.Cross, com o mesmo estilo SUV.'},
- {id:'movte',brand:'Microcar',name:'Movte',type:'Citadino',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png']],photos:['assets/casaleorne/microcar/Movte/frente.webp', 'assets/casaleorne/microcar/Movte/lateral.webp', 'assets/casaleorne/microcar/Movte/traseira.webp'],desc:'A nova geração Microcar, pensada para a cidade.'},
- {id:'js50-club',brand:'Ligier',name:'JS50 Club',type:'Citadino',colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Club/js50-club-1.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-2.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-3.jpg', 'assets/casaleorne/ligier/JS50_Club/js50-club-4.jpg'],desc:'O clássico da Ligier: compacto, prático e fácil de conduzir.'},
- {id:'js50-young',brand:'Ligier',name:'JS50 Sport Young',type:'Citadino',colors:[['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-1.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-2.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-3.jpg', 'assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-4.jpg'],desc:'Versão jovem e desportiva do JS50.'},
- {id:'js50-ultimate',brand:'Ligier',name:'JS50 Sport Ultimate',type:'Citadino',colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-1.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-2.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-3.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-4.jpg', 'assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-5.jpg'],desc:'O JS50 mais completo, com acabamentos desportivos.'},
- {id:'js60-chic',brand:'Ligier',name:'JS60 SUV Chic',type:'SUV',colors:[['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-1.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-2.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-3.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-4.jpg', 'assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-5.jpg'],desc:'O SUV sem carta da Ligier, com estilo urbano e elegante.'},
- {id:'js60-ultimate',brand:'Ligier',name:'JS60 Sport Ultimate',type:'SUV',colors:[['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-1.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-2.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-3.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-4.jpg', 'assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-5.jpg'],desc:'O JS60 na versão mais equipada e desportiva.'},
- {id:'pulse-3',brand:'Ligier Profissional',name:'Pulse 3',type:'Profissional',colors:[['Branco','#f4f2ec']],photos:['assets/casaleorne/ligier_profissional/Pulse_3/frente-pulse-3.png', 'assets/casaleorne/ligier_profissional/Pulse_3/lado-pulse-3.png', 'assets/casaleorne/ligier_profissional/Pulse_3/traseira-pulse-3.png'],desc:'Utilitário compacto para o trabalho diário na cidade.'},
- {id:'pulse-4',brand:'Ligier Profissional',name:'Pulse 4',type:'Profissional',colors:[['Branco','#f4f2ec']],photos:['assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-completo.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-lado.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-lado2.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-sinalizacao.png', 'assets/casaleorne/ligier_profissional/Pulse_4/pulse-4-tras.png'],desc:'Mais espaço de carga para profissionais.'},
- {id:'zw-tt',brand:'Guewer',name:'ZW-TT',type:'Scooter elétrica',colors:[['Vermelho e preto','#c33a2c'],['Preto','#1d1e22']],photos:['assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-1.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-2.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-3.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-4.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-5.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-6.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-7.png', 'assets/casaleorne/guewer/Guewer_ZW-TT/ZW-TT-8.png'],desc:'Scooter 100% elétrica para a cidade: silenciosa, sem emissões e carregada em casa.'},
- {id:'zw-zgl',brand:'Guewer',name:'ZW-ZGL',type:'Scooter elétrica',colors:[['Preto e azul','#1f3f8a'],['Preto','#1d1e22']],photos:['assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-1.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-2.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-3.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-4.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-5.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-6.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-7.png', 'assets/casaleorne/guewer/Guewer_ZW-ZGL/ZW-ZGL-8.png'],desc:'Scooter elétrica com baú traseiro, pensada para o dia a dia e pequenas deslocações.'}
+ {id:'myli',brand:'Ligier',name:'Myli',type:'Citadino',novidade:true,motor:'Diesel ou 100% elétrico',versions:[['Myli LAB','Diesel'],['Myli MAX','Diesel ou 100% elétrico']],colors:[['Vermelho','#c8202a'],['Branco','#f3f3f1'],['Cinzento Grafite','#5a5d63'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/ligier/myli/LIGIER-MYLI-MAX-2026-ROUGE.webp','assets/ligier/myli/LIGIER-MYLI-MAX-2026-Blanc.webp','assets/ligier/myli/LIGIER-MYLI-MAX-2026-GRIS.webp','assets/ligier/myli/arriere-myli-max.webp','assets/ligier/myli/full-design-black-LAB.webp','assets/ligier/myli/tableau-de-bord-myli-max.webp','assets/ligier/myli/Myli-LAB_interieur-finition-carbone.webp'],desc:'O citadino mais recente da Ligier: design moderno, interior cuidado e, no Myli MAX, a opção 100% elétrica.'},
+ {id:'js50',brand:'Ligier',name:'JS50',type:'Citadino',motor:'Diesel ou 100% elétrico',versions:[['JS50 Club','Diesel ou elétrico'],['JS50 Sport Young','Diesel ou elétrico'],['JS50 Sport Ultimate','Diesel ou elétrico']],colors:[['Branco Glaciar','#f7f8f8','assets/casaleorne/cores/branco_glaciar.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS50_Club/js50-club-1.jpg','assets/casaleorne/ligier/JS50_Club/js50-club-2.jpg','assets/casaleorne/ligier/JS50_Club/js50-club-3.jpg','assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-1.jpg','assets/casaleorne/ligier/JS50_Sport_Young/js50-sport-young-2.jpg','assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-1.jpg','assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-2.jpg','assets/casaleorne/ligier/JS50_Sport_Ultimate/js50-sport-ultimate-3.jpg'],desc:'O clássico da Ligier: compacto, prático e fácil de conduzir, das versões Club às Sport mais equipadas.'},
+ {id:'js60',brand:'Ligier',name:'JS60',type:'SUV',motor:'Diesel ou 100% elétrico',versions:[['JS60 SUV Chic','Diesel ou elétrico'],['JS60 Sport Ultimate','Diesel ou elétrico']],colors:[['Grafite','#3b3e45','assets/casaleorne/cores/grafite.png'],['Branco Nacre','#f2efe6','assets/casaleorne/cores/branco_nacre.png'],['Vermelho Toledo','#b3242a','assets/casaleorne/cores/vermelho_toledo.png'],['Cinzento Asfalto','#5a5d63','assets/casaleorne/cores/cinzento_asfalto.png'],['Azul Recife','#1f6fa8','assets/casaleorne/cores/azul_recife.png'],['Preto Intenso','#16171a','assets/casaleorne/cores/preto_intenso.png']],photos:['assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-1.jpg','assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-2.jpg','assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-3.jpg','assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-4.jpg','assets/casaleorne/ligier/JS60_SUV_Chic/js60-suv-chic-5.jpg','assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-1.jpg','assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-2.jpg','assets/casaleorne/ligier/JS60_Sport_Ultimate/js60-sport-ultimate-3.jpg'],desc:'O SUV sem carta da Ligier, com estilo urbano, mais espaço e acabamentos elegantes.'}
 ];
 const used=[
- {n:'JDM Simpa Titane',b:'JDM',y:'09/2003',km:'—',p:null,st:'Disponível',ph:'assets/casaleorne/usados/jdm_titane/20210928_111330.webp'},
- {n:'Ligier JS50 Club',b:'Ligier',y:'2019',km:'18 400 km',p:8900,st:'Disponível'},
- {n:'Microcar M.Go Highland X',b:'Microcar',y:'2018',km:'24 100 km',p:7500,st:'Reservado'},
- {n:'Aixam City',b:'Aixam',y:'2016',km:'31 000 km',p:5900,st:'Disponível'},
- {n:'Ligier JS60',b:'Ligier',y:'2022',km:'9 800 km',p:11900,st:'Disponível'},
- {n:'Microcar Dué',b:'Microcar',y:'2015',km:'40 200 km',p:4900,st:'Vendido'}
+ {n:'Ligier JS50 Club',b:'Ligier',m:'JS50',y:'2019',km:'18 400 km',p:8900,st:'Disponível'},
+ {n:'Ligier JS60 SUV Chic',b:'Ligier',m:'JS60',y:'2022',km:'9 800 km',p:11900,st:'Disponível'},
+ {n:'Ligier JS50 Sport Young',b:'Ligier',m:'JS50',y:'2020',km:'21 300 km',p:9400,st:'Reservado'},
+ {n:'Ligier Myli',b:'Ligier',m:'Myli',y:'2024',km:'6 200 km',p:12900,st:'Disponível'},
+ {n:'Ligier JS50 Club',b:'Ligier',m:'JS50',y:'2017',km:'34 500 km',p:6900,st:'Vendido'}
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const euro=n=>n==null?'Preço sob consulta':n.toLocaleString('pt-PT')+' €';
 const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return `rgb(${Math.min(r,255)},${Math.min(g,255)},${Math.min(b,255)})`};
-const car=(col,kind)=>{if(kind==='Scooter elétrica')return `<svg viewBox="0 0 300 160" role="img" aria-label="Ilustração de scooter"><ellipse cx="150" cy="142" rx="110" ry="8" fill="#000" opacity=".14"/><circle cx="80" cy="120" r="22" fill="#2C2E36"/><circle cx="222" cy="120" r="22" fill="#2C2E36"/><path d="M70 104 Q90 70 140 74 L170 74 Q182 74 186 86 L196 104 Z" fill="${col}" stroke="#2C2E36" stroke-width="3"/><path d="M196 104 L214 40 h14" stroke="#2C2E36" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;const suv=kind==='SUV',pro=kind==='Profissional',dk=shade(col,.82);
+const car=(col,kind)=>{const suv=kind==='SUV',pro=kind==='Profissional',dk=shade(col,.82);
  const body=pro?'M30 120 L34 70 Q38 50 62 48 L130 46 L132 34 Q134 26 146 26 L262 26 Q276 26 276 40 L278 120 Z':suv?'M24 122 L30 92 Q36 74 62 70 L92 46 Q104 34 128 34 L198 34 Q222 34 236 52 L256 74 Q274 80 276 98 L278 122 Z':'M28 122 L32 96 Q38 80 62 76 L96 48 Q108 38 130 38 L196 38 Q218 38 232 56 L252 78 Q270 84 272 100 L274 122 Z';
  const win=pro?'M64 58 L124 56 L124 86 L56 88 Z':'M104 52 Q112 46 130 46 L160 46 L160 78 L82 80 Z M170 46 L196 46 Q212 46 224 60 L238 78 L170 78 Z';
  return `<svg viewBox="0 0 300 160" role="img" aria-label="Ilustração do veículo"><ellipse cx="150" cy="140" rx="128" ry="9" fill="#000" opacity=".14"/><path d="${body}" fill="${col}" stroke="#2C2E36" stroke-width="3" stroke-linejoin="round"/><path d="M28 110 L274 110 L274 122 L28 122 Z" fill="${dk}"/><path d="${win}" fill="#2C2E36" opacity=".88"/><path d="M110 54 Q118 50 132 50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5" fill="none"/>${pro?'':'<rect x="160" y="46" width="10" height="34" fill="'+col+'"/>'}<rect x="256" y="92" width="16" height="8" rx="3" fill="#FFE6A0" stroke="#2C2E36" stroke-width="1.5"/><circle cx="82" cy="124" r="22" fill="#2C2E36"/><circle cx="82" cy="124" r="9" fill="#b8bac0"/><circle cx="222" cy="124" r="22" fill="#2C2E36"/><circle cx="222" cy="124" r="9" fill="#b8bac0"/>${kind==='Elétrico'?'<path d="M150 88 L142 100 H149 L145 110 L156 96 H149 Z" fill="#00C7A5" stroke="#2C2E36" stroke-width="1.2"/>':''}</svg>`};
-const card=m=>`<article class="card"><div class="pic photo">${m.stock?'<span class="tag g">Em stock</span>':''}<img loading="lazy" src="${m.photos[0]}" alt="${esc(m.brand+' '+m.name)}" data-c="${m.colors[0][1]}" data-k="${m.type}"></div><div class="bd"><div class="brand">${esc(m.brand)} · ${esc(m.type)}</div><h3>${esc(m.name)}</h3><div class="specs">${m.type==='Scooter elétrica'?'<span>100% elétrica</span>':'<span>Sem carta</span>'}<span>${m.colors.length} ${m.colors.length>1?'cores':'cor'}</span></div><div class="price">Preço sob consulta</div><div class="row"><a class="btn b3" href="#modelo-${m.id}">Ver modelo</a><button class="btn b1" type="button" data-td="${m.id}">Test drive</button></div></div></article>`;
-$('#featured').innerHTML=models.filter(m=>m.stock).concat(models.filter(m=>m.id==='js60-chic')).map(card).join('');
+const card=m=>`<article class="card"><div class="pic photo">${m.novidade?'<span class="tag">Novidade</span>':''}<img loading="lazy" src="${m.photos[0]}" alt="${esc(m.brand+' '+m.name)}" data-c="${m.colors[0][1]}" data-k="${m.type}"></div><div class="bd"><div class="brand">${esc(m.brand)} · ${esc(m.type)}</div><h3>${esc(m.name)}</h3><div class="specs"><span>Sem carta</span><span>${esc(m.motor)}</span><span>${m.versions.length} ${m.versions.length>1?'versões':'versão'}</span></div><div class="price">Preço sob consulta</div><div class="row"><a class="btn b3" href="#modelo-${m.id}">Ver modelo</a><button class="btn b1" type="button" data-td="${m.id}">Test drive</button></div></div></article>`;
+$('#featured').innerHTML=models.map(card).join('');
 
 /* filtros novos */
-let fb='Todas',ft='Todos';
-const brands=['Todas',...new Set(models.map(m=>m.brand))],types=['Todos',...new Set(models.map(m=>m.type))];
+let fb='Todos',ft='Todos';
+const brands=['Todos',...models.map(m=>m.name)],types=['Todos',...new Set(models.map(m=>m.type))];
 const drawNew=()=>{$('#fBrand').innerHTML=brands.map(b=>`<button type="button" class="chip${b===fb?' on':''}" data-b="${esc(b)}" aria-pressed="${b===fb}">${esc(b)}</button>`).join('');
  $('#fType').innerHTML=types.map(t=>`<button type="button" class="chip${t===ft?' on':''}" data-t="${esc(t)}" aria-pressed="${t===ft}">${esc(t)}</button>`).join('');
- const list=models.filter(m=>(fb==='Todas'||m.brand===fb)&&(ft==='Todos'||m.type===ft));
+ const list=models.filter(m=>(fb==='Todos'||m.name===fb)&&(ft==='Todos'||m.type===ft));
  $('#newGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nenhum modelo com estes filtros. Experimente outra combinação.</div>'};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-brand]');if(a){fb=a.dataset.brand;ft='Todos';drawNew()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-model]');if(a){fb=a.dataset.model;ft='Todos';drawNew()}const g=e.target.closest('[data-goto]');if(g){const t=document.getElementById(g.dataset.goto);if(t){e.preventDefault();if(!location.hash.startsWith('#'+g.getAttribute('href').slice(1)))location.hash=g.getAttribute('href');setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}}});
 $('#fBrand').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){fb=b.dataset.b;drawNew()}});
 $('#fType').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){ft=t.dataset.t;drawNew()}});
 drawNew();
 /* usados */
-$('#uBrand').innerHTML+= [...new Set(used.map(u=>u.b))].map(b=>`<option>${esc(b)}</option>`).join('');
-const drawUsed=()=>{const b=$('#uBrand').value,mx=+$('#uMax').value||Infinity;const list=used.filter(u=>(!b||u.b===b)&&(u.p==null||u.p<=mx));
+$('#uBrand').innerHTML+= [...new Set(used.map(u=>u.m))].map(b=>`<option>${esc(b)}</option>`).join('');
+const drawUsed=()=>{const b=$('#uBrand').value,mx=+$('#uMax').value||Infinity;const list=used.filter(u=>(!b||u.m===b)&&(u.p==null||u.p<=mx));
  $('#usedGrid').innerHTML=list.length?list.map(u=>`<article class="card"><div class="pic"><span class="tag ${u.st==='Disponível'?'g':u.st==='Reservado'?'':'r'}">${esc(u.st)}</span>${u.ph?`<img loading="lazy" src="${u.ph}" alt="${esc(u.n)}" data-c="#8d9097" data-k="Citadino">`:car(['#8d9097','#f4f2ec','#2f6fb3','#c33a2c'][u.n.length%4],'Citadino')}</div><div class="bd"><div class="brand">${esc(u.b)} · ${esc(u.y)}</div><h3>${esc(u.n)}</h3><div class="specs"><span>${esc(u.km)}</span><span>Revisto na oficina</span></div><div class="price">${euro(u.p)}</div><div class="row"><button class="btn b1" type="button" data-int="${esc(u.n)}" ${u.st==='Vendido'?'disabled style="opacity:.5;cursor:not-allowed"':''}>Tenho interesse</button></div></div></article>`).join(''):'<div class="empty">Sem usados com estes filtros neste momento. Deixe-nos o seu contacto e avisamos quando chegar.</div>'};
 $('#uBrand').addEventListener('change',drawUsed);$('#uMax').addEventListener('change',drawUsed);drawUsed();
+/* peças: lê window.CL_PECAS (data/pecas.js) */
+const P=window.CL_PECAS||{categorias:[],itens:[]};
+const pCats=Object.fromEntries((P.categorias||[]).map(c=>[c.id,c.nome]));
+const DISP={'sob-encomenda':['Sob encomenda','k'],'em-stock':['Em stock','s'],'consultar':['Consulta de stock','']};
+$('#pCat').innerHTML+=(P.categorias||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('');
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const pWa=x=>'https://wa.me/351964408729?text='+encodeURIComponent(`Olá! Gostava de consultar a disponibilidade da peça: ${x.nome}${x.ref?' (ref. '+x.ref+')':''}, ${x.estado==='nova'?'nova':'usada'}, para ${x.compativel.join('/')}.`);
+const drawPecas=()=>{const q=norm($('#pQ').value),es=$('#pEstado').value,ca=$('#pCat').value,mo=$('#pMod').value;
+ const list=(P.itens||[]).filter(x=>(!q||norm(x.nome+' '+(x.ref||'')+' '+(pCats[x.categoria]||'')).includes(q))&&(!es||x.estado===es)&&(!ca||x.categoria===ca)&&(!mo||x.compativel.includes(mo)));
+ const dt=P.atualizado?new Date(P.atualizado+'T12:00:00').toLocaleDateString('pt-PT'):'';
+ $('#pCount').textContent=`${list.length} ${list.length===1?'peça':'peças'}${dt?' · lista atualizada em '+dt:''}${P.exemplo?' · inventário de exemplo; a lista completa da loja será importada aqui':''}`;
+ $('#pGrid').innerHTML=list.length?list.map(x=>{const d=DISP[x.disponibilidade]||DISP.consultar;return `<article class="part"><div class="hd"><div class="ico">${x.foto?`<img src="${esc(x.foto)}" alt="" loading="lazy">`:'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-part"/></svg>'}</div><div><span class="tag ${x.estado==='nova'?'':'d'}">${x.estado==='nova'?'Nova':'Usada'}</span><h3>${esc(x.nome)}</h3><div class="meta">${esc(x.origem||'')}${x.ref?' · Ref. '+esc(x.ref):''} · ${esc(pCats[x.categoria]||x.categoria)}</div></div></div><div class="meta">Compatível: ${x.compativel.map(esc).join(' · ')}</div><div class="flags"><span class="flag ${d[1]}">${d[0]}</span><span class="flag">Prazo: ${esc(x.prazo||'Consultar')}</span></div><div class="ft"><b>${x.preco!=null?Number(x.preco).toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'Preço sob consulta'}</b><a class="btn bw" href="${pWa(x)}">Consultar disponibilidade</a></div></article>`}).join(''):'<div class="empty" style="grid-column:1/-1">Não encontrámos essa peça na lista. Peça-nos pelo formulário abaixo ou pelo WhatsApp: muitas peças estão disponíveis sob encomenda.</div>'};
+['#pQ','#pEstado','#pCat','#pMod'].forEach(id=>$(id).addEventListener('input',drawPecas));drawPecas();
 /* financiamento */
 const pmt=(P,n,tan)=>{const r=tan/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
 const calc=()=>{const P=Math.max(0,(+$('#cP').value||0)-(+$('#cE').value||0)),n=+$('#cN').value,t=+$('#cT').value||0,m=pmt(P,n,t);
@@ -611,7 +755,8 @@ $('#cAsk').addEventListener('click',()=>toast('Pedido de pré-aprovação simula
 /* modelo */
 const showModel=id=>{const m=models.find(x=>x.id===id)||models[0];let ci=0;
  $('#mCrumb').textContent=m.name;$('#mBrand').textContent=m.brand;$('#mName').textContent=m.name;$('#mDesc').textContent=m.desc;$('#mPrice').textContent='Preço sob consulta';
- $('#mTags').innerHTML=`<span class="tag">${m.type==='Scooter elétrica'?'100% elétrica':'Sem carta'}</span><span class="tag d">${esc(m.type)}</span>${m.stock?'<span class="tag g">Em stock</span>':''}`;
+ $('#mTags').innerHTML=`<span class="tag">Sem carta</span><span class="tag d">${esc(m.type)}</span>${m.novidade?'<span class="tag g">Novidade</span>':''}`;
+ $('#mVersions').innerHTML=m.versions.map(v=>`<div><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('');
  $('#mMonthly').textContent=pmt(11000,60,8.9).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
  let pi=0;const shot=()=>{$('#mPic').innerHTML=`<img src="${m.photos[pi]}" alt="${esc(m.brand+' '+m.name)}, fotografia ${pi+1}" data-c="${m.colors[0][1]}" data-k="${m.type}">`;$$('#mThumbs button').forEach((b,i)=>{b.classList.toggle('on',i===pi);b.setAttribute('aria-pressed',i===pi)})};
  $('#mThumbs').innerHTML=m.photos.map((u,i)=>`<button type="button" data-pi="${i}" aria-label="Fotografia ${i+1}"><img loading="lazy" src="${u}" alt="" data-c="${m.colors[0][1]}" data-k="${m.type}"></button>`).join('');
@@ -619,11 +764,11 @@ const showModel=id=>{const m=models.find(x=>x.id===id)||models[0];let ci=0;
  const paint=()=>{$('#mColorName').textContent='Cor escolhida: '+m.colors[ci][0];$$('#mColors button').forEach((b,i)=>{b.classList.toggle('on',i===ci);b.setAttribute('aria-pressed',i===ci)})};
  $('#mColors').innerHTML=m.colors.map((c,i)=>`<button type="button" style="background-color:${c[1]};${c[2]?`background-image:url('${c[2]}')`:''}" aria-label="${esc(c[0])}" title="${esc(c[0])}" data-ci="${i}"></button>`).join('');
  $('#mColors').onclick=e=>{const b=e.target.closest('[data-ci]');if(b){ci=+b.dataset.ci;paint()}};paint();
- $('#mSpecs').innerHTML=(m.type==='Scooter elétrica'?[['Marca',m.brand],['Categoria','Scooter elétrica'],['Motorização','100% elétrica'],['Autonomia','A confirmar com a marca'],['Habilitação necessária','A confirmar conforme a versão']]:[['Marca',m.brand],['Categoria',m.type],['Carta necessária','Não (quadriciclo ligeiro)'],['Motorização','Diesel ou elétrica, conforme versão'],['Lugares','2'],['Autonomia / consumo','A confirmar com a marca'],['Velocidade máxima','45 km/h']]).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+ $('#mSpecs').innerHTML=[['Marca','Ligier'],['Categoria',m.type],['Carta necessária','Não (quadriciclo ligeiro)'],['Motorização',m.motor],['Versões',m.versions.map(v=>v[0]).join(' · ')],['Lugares','2'],['Velocidade máxima','45 km/h'],['Autonomia / consumo','A confirmar com a Ligier']].map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
  $('#mTd').onclick=()=>openTd(m.id);$('#mQuote').onclick=()=>openTd(m.id,'Pedir orçamento');
- $('#mWa').href='https://wa.me/351964408729?text='+encodeURIComponent(`Olá, tenho interesse no ${m.brand} ${m.name}.`)};
+ $('#mWa').href='https://wa.me/351964408729?text='+encodeURIComponent(`Olá, tenho interesse no Ligier ${m.name}.`)};
 /* rotas */
-const views=['inicio','novos','usados','servicos','financiamento','sobre','contactos'];
+const views=['inicio','novos','usados','pecas','servicos','financiamento','sobre','contactos'];
 const route=()=>{let h=(location.hash||'#inicio').slice(1),v=h;if(h==='natal'){$$('section.view').forEach(x=>x.classList.toggle('on',x.id==='v-inicio'));$$('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#natal'));$('#nav').classList.remove('open');const g=$('#natal-sec');if(g)requestAnimationFrame(()=>g.scrollIntoView({block:'start'}));return}
  if(h.startsWith('modelo-')){v='modelo';showModel(h.slice(7))}
  if(v!=='modelo'&&!views.includes(v))v='inicio';
@@ -635,7 +780,7 @@ addEventListener('hashchange',route);route();
 $('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 /* test drive */
 const dlg=$('#dlg');
-$('#dlgModel').innerHTML=models.map(m=>`<option value="${m.id}">${esc(m.brand)} ${esc(m.name)}</option>`).join('');
+$('#dlgModel').innerHTML=models.map(m=>`<optgroup label="Ligier ${esc(m.name)}">${m.versions.map((v,i)=>`<option value="${i?m.id+'-'+i:m.id}">${esc(v[0])}</option>`).join('')}</optgroup>`).join('');
 const openTd=(id,title)=>{$('#dlgTitle').textContent=title||'Agendar test drive';if(id)$('#dlgModel').value=id;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-td]');if(t){openTd(t.dataset.td)}const i=e.target.closest('[data-int]');if(i&&!i.disabled)toast(`Interesse em “${i.dataset.int}” registado (simulação).`)});
 $('#dlgX').addEventListener('click',()=>dlg.close());

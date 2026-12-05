@@ -2,9 +2,10 @@ name: Descarregar fotos e gerar versão offline
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
     paths:
       - "index.html"
+      - "data/**"
       - "scripts/**"
       - ".github/workflows/assets.yml"
   workflow_dispatch:
@@ -30,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets casa-leorne-prototipo-offline.html
+          git add -A assets casa-leorne-prototipo-offline.html
           if git diff --cached --quiet; then
             echo "Nada de novo para guardar."
           else

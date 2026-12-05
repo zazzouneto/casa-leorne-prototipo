@@ -50,6 +50,14 @@ def inline(match):
     return cache[rel]
 
 
+def inline_script(match):
+    path = ROOT / match.group(1)
+    if not path.is_file():
+        return match.group(0)
+    return "<script>\n" + path.read_text(encoding="utf-8") + "\n</script>"
+
+
+html = re.sub(r'<script src="(data/[A-Za-z0-9_./-]+\.js)"></script>', inline_script, html)
 out = re.sub(r"(?:assets|audio)/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|mp3)", inline, html)
 target = ROOT / "casa-leorne-prototipo-offline.html"
 target.write_text(out, encoding="utf-8")
