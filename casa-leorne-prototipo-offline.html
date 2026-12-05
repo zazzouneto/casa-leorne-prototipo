@@ -404,7 +404,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
   <div class="grid g4 services" style="margin-top:18px">
    <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-wrench"/></svg><h3>Oficina multimarca</h3><p>Revisões e reparações para quadriciclos de todas as marcas, com viatura de substituição e reboque.</p><a href="#servicos">Marcar na oficina →</a></div>
    <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-swap"/></svg><h3>Retoma</h3><p>Diga-nos qual é o seu veículo atual e recebemos uma proposta de valor.</p><a href="#servicos">Avaliar a minha retoma →</a></div>
-   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-euro"/></svg><h3>Financiamento</h3><p>Simule a prestação e peça pré-aprovação. Intermediário de crédito registado.</p><a href="#financiamento">Simular prestação →</a></div>
+   <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-euro"/></svg><h3>Financiamento</h3><p>Simule a prestação e peça uma proposta. Trabalhamos com parceiros financeiros.</p><a href="#financiamento">Simular prestação →</a></div>
    <div class="s"><svg viewBox="0 0 48 48"><use href="#ic-part"/></svg><h3>Peças novas e usadas</h3><p>Catálogo oficial Ligier e usadas selecionadas. Sob encomenda e com prazo reduzido.</p><a href="#pecas">Consultar uma peça →</a></div>
   </div>
  </div></div>
@@ -594,7 +594,7 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
 <section class="view" id="v-financiamento" aria-label="Financiamento">
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(32px,4vw,46px)">Simule a sua prestação</h1>
-  <p>Ajuste os valores e peça a pré-aprovação. Resposta em 24 horas úteis.</p>
+  <p>Ajuste os valores e peça uma proposta. Trabalhamos com parceiros financeiros para encontrar a melhor solução para si. Resposta em 24 horas úteis.</p>
   <div class="grid g2" style="margin-top:16px;align-items:start">
    <div class="box"><form id="calc" onsubmit="return false">
     <label>Preço do veículo (€)<input id="cP" type="number" min="1000" step="100" value="14000"></label>
@@ -606,8 +606,8 @@ dialog::backdrop{background:rgba(20,21,26,.55)}
     <span>Prestação mensal estimada</span>
     <b id="cOut">—</b>
     <span id="cSum"></span>
-    <button class="btn b2" type="button" id="cAsk" style="margin-top:14px;align-self:flex-start">Pedir pré-aprovação</button>
-    <p class="note" style="margin-top:10px">Simulação ilustrativa, sem valor de proposta. TAN, TAEG e condições finais dependem da instituição de crédito. Casa Leorne Lda, intermediário de crédito a título acessório registado no Banco de Portugal com o n.º 0002010.</p>
+    <button class="btn b2" type="button" id="cAsk" style="margin-top:14px;align-self:flex-start">Pedir proposta de financiamento</button>
+    <p class="note" style="margin-top:10px">Simulação ilustrativa, sem valor de proposta. O financiamento é concedido pelas instituições de crédito parceiras da Casa Leorne; TAN, TAEG e condições finais dependem da análise e aprovação de cada parceiro.</p>
    </div>
   </div>
  </div></div>
@@ -797,7 +797,7 @@ const pmt=(P,n,tan)=>{const r=tan/1200;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
 const calc=()=>{const P=Math.max(0,(+$('#cP').value||0)-(+$('#cE').value||0)),n=+$('#cN').value,t=+$('#cT').value||0,m=pmt(P,n,t);
  $('#cOut').textContent=P?m.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}):'—';$('#cSum').textContent=`Montante financiado ${P.toLocaleString('pt-PT')} € em ${n} meses`};
 ['#cP','#cE','#cN','#cT'].forEach(s=>$(s).addEventListener('input',calc));calc();
-$('#cAsk').addEventListener('click',()=>toast('Pedido de pré-aprovação simulado. No site real, segue para o CRM com a simulação.'));
+$('#cAsk').addEventListener('click',()=>toast('Pedido de proposta de financiamento simulado. No site real, segue para a equipa com a simulação.'));
 /* modelo */
 const showModel=id=>{const m=models.find(x=>x.id===id)||models[0];let ci=0;
  $('#mCrumb').textContent=m.name;$('#mBrand').textContent=m.brand;$('#mName').textContent=m.name;$('#mDesc').textContent=m.desc;$('#mPrice').textContent='Preço sob consulta';
