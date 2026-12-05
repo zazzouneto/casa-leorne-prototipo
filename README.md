@@ -1,6 +1,6 @@
 # Casa Leorne · Protótipo do novo site
 
-Protótipo navegável do novo site da [Casa Leorne](https://www.casaleorne.com), concessionário oficial Ligier em Viseu (Rua José Branquinho, 181), preparado pela [Impact Force](https://zazzouneto.github.io/impact-force-site/).
+Protótipo navegável do novo site da [Casa Leorne](https://www.casaleorne.com), concessionário oficial Ligier em Viseu (Rua José Branquinho, 181), preparado pela [Impact Force](https://impactforce.pt/).
 
 > Protótipo de demonstração. Não é o site oficial da Casa Leorne; preços, fichas técnicas, anúncios e inventário de peças são ilustrativos.
 
